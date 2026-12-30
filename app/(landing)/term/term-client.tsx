@@ -100,7 +100,7 @@ const termsOfService: LegalDoc = {
       title: '1. Tài khoản & trách nhiệm của người chơi',
       content: 'Bạn có trách nhiệm tuân thủ các quy định pháp luật hiện hành tại quốc gia hoặc khu vực nơi bạn sử dụng dịch vụ. Đồng thời đáp ứng các điều kiện sau:',
       items: [
-        'Độ tuổi: Bạn phải đủ 3 tuổi trở lên để sử dụng CHẠM Flora. Nếu bạn dưới độ tuổi quy định, vui lòng đảm bảo rằng cha mẹ hoặc người giám hộ hợp pháp của bạn đã đọc và đồng ý với các điều khoản này.',
+        'Độ tuổi: Bạn phải đủ 13 tuổi trở lên để sử dụng CHẠM Flora. Nếu bạn dưới độ tuổi quy định, vui lòng đảm bảo rằng cha mẹ hoặc người giám hộ hợp pháp của bạn đã đọc và đồng ý với các điều khoản này.',
         'Bảo mật: Bạn chịu trách nhiệm hoàn toàn về việc bảo vệ thông tin đăng nhập của mình. Không chia sẻ tài khoản cho bất kỳ ai khác. Mọi hoạt động diễn ra dưới tài khoản của bạn sẽ do bạn chịu trách nhiệm.',
         'Quyền chấm dứt: CHẠM Flora có quyền đình chỉ hoặc khóa tài khoản vĩnh viễn nếu phát hiện hành vi gian lận, sử dụng phần mềm thứ ba can thiệp vào trò chơi (hack/cheat), hoặc vi phạm nghiêm trọng các điều khoản này.'
       ]

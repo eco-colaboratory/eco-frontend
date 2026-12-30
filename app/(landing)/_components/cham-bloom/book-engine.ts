@@ -88,7 +88,11 @@ export function runBook(root: HTMLElement, grounds: string[], onPage: (page: num
     position = position < 0 || still ? goal : position + (goal - position) * 0.13
     if (Math.abs(goal - position) < 0.0006) position = goal
 
-    const state = `${position.toFixed(4)} ${entry.toFixed(4)}`
+    /* Qua trang cuối, sân khấu trôi lên: dây hoa tan đi trước khi chạm thanh nút đầu trang */
+    const past = window.scrollY - top() - last * step
+    const leaving = narrow.matches ? 0 : smooth(clamp(past / (stage.clientHeight * 0.18)))
+
+    const state = `${position.toFixed(4)} ${entry.toFixed(4)} ${leaving.toFixed(3)}`
     if (state === drawn) return
     drawn = state
 
@@ -98,8 +102,9 @@ export function runBook(root: HTMLElement, grounds: string[], onPage: (page: num
     const sway = still ? 0 : Math.sin(climb * Math.PI * 2) * 3 * (1 - climb)
     perspective.style.transform = sunk ? `translateY(${(sunk * 78).toFixed(2)}%) rotate(${sway.toFixed(2)}deg)` : ''
     const arrived = smooth((entry - 0.7) / 0.2)
-    nav.style.opacity = String(arrived)
-    nav.style.visibility = arrived > 0.03 ? 'visible' : 'hidden'
+    const vine = arrived * (1 - leaving)
+    nav.style.opacity = String(vine)
+    nav.style.visibility = vine > 0.03 ? 'visible' : 'hidden'
 
     setMood('--in', smooth((entry - 0.42) / 0.46).toFixed(3))
     setMood('--open', smooth(position).toFixed(3))

@@ -1,48 +1,53 @@
-import Link from 'next/link'
+import HalftoneWordmarkFooter, { type FooterColumn } from '@/components/ui/halftone-wordmark-footer'
 import { CHAM_BLOOM_CONTENT } from '@/lib/content/cham-bloom-landing'
 
-const LINKS = [
-  { href: '/#about', label: 'Về Flora' },
-  { href: '/#play', label: 'Trong game' },
-  { href: '/#sponsorship', label: 'Gói tài trợ' },
-  { href: '/#contact', label: 'Liên hệ' },
-  { href: '/download', label: 'Tải game' },
-  { href: '/#topup', label: 'Nạp coin' },
-  { href: '/term?tab=terms', label: 'Điều khoản sử dụng' },
-  { href: '/term?tab=privacy', label: 'Chính sách bảo mật' },
-] as const
+const { contact } = CHAM_BLOOM_CONTENT
 
+const COLUMNS: FooterColumn[] = [
+  {
+    title: 'Khám phá',
+    links: [
+      { label: 'Về Flora', href: '/#about' },
+      { label: 'Trong game', href: '/#play' },
+      { label: 'Tải game', href: '/download' },
+      { label: 'Nạp coin', href: '/#topup' },
+    ],
+  },
+  {
+    title: 'Đồng hành',
+    links: [
+      { label: 'Gói tài trợ', href: '/#sponsorship' },
+      { label: 'Proposal (PDF)', href: '/assets/proposal/CHAM-FLORA.pdf', download: 'CHAM-FLORA.pdf' },
+      { label: 'Liên hệ', href: '/#contact' },
+      { label: 'Fanpage', href: contact.facebookUrl },
+    ],
+  },
+  {
+    title: 'Quy định',
+    links: [
+      { label: 'Điều khoản sử dụng', href: '/term?tab=terms' },
+      { label: 'Chính sách bảo mật', href: '/term?tab=privacy' },
+    ],
+  },
+]
+
+/** Chân trang: tên game in bằng chấm tròn, rê chuột thì chấm dạt ra, bấm thì gợn sóng. */
 export function SiteFooter() {
-  const { contact } = CHAM_BLOOM_CONTENT
-
   return (
-    <footer className="bg-night text-white">
-      <div className="wrap flex flex-col gap-6 py-9 md:flex-row md:items-center md:justify-between">
-        <nav aria-label="Cuối trang">
-          <ul className="flex flex-wrap gap-x-6 gap-y-3 text-[0.95rem]">
-            {LINKS.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="underline-offset-4 hover:underline focus-visible:!outline-honey"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <a
-                href="/assets/proposal/CHAM-FLORA.pdf"
-                download="CHAM-FLORA.pdf"
-                className="underline-offset-4 hover:underline focus-visible:!outline-honey"
-              >
-                Proposal (PDF)
-              </a>
-            </li>
-          </ul>
-        </nav>
-        <p className="shrink-0 text-sm text-white/80">{contact.copyright}</p>
-      </div>
-    </footer>
+    <HalftoneWordmarkFooter
+      wordmark="cham flora"
+      label="CHẠM Flora"
+      meta={contact.copyright}
+      columns={COLUMNS}
+      backToTopLabel="Lên đầu trang ↑"
+      palette={{ background: '#1c1452', ink: '#ffffff', warm: '#ffc93c' }}
+      fontFamily="var(--font-paytone)"
+      fontWeight={400}
+      monoFamily="var(--font-sans)"
+      crop={-0.14}
+      grain={0.3}
+      height="clamp(490px, 32vw, 640px)"
+      className="[--hwf-case:none] [--hwf-size:1rem] [--hwf-track:0] [&_.hwf-brand_span]:opacity-75! [&_.hwf-brand_strong]:font-bold! [&_.hwf-col_a]:inline-block [&_.hwf-col_a]:py-1 [&_.hwf-col_a]:opacity-100! [&_.hwf-col_h3]:mb-1! [&_.hwf-col_h3]:opacity-70! [&_:focus-visible]:outline-honey!"
+    />
   )
 }

@@ -26,7 +26,7 @@ const SPECS = [
   { label: 'Hệ điều hành', value: 'Windows 10/11, 64-bit' },
   { label: 'Dung lượng', value: '148 MB' },
   { label: 'Định dạng', value: '.exe' },
-  { label: 'Độ tuổi', value: '3+' },
+  { label: 'Độ tuổi', value: '13+' },
 ] as const
 
 const STEPS = [

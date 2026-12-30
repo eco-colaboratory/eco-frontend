@@ -169,9 +169,9 @@ export const BOOK_PAGES: BookPage[] = [
       art('garden-back', 50, 0.06, 92),
       ...(
         [
-          ['Tháng 6', 'Thử nghiệm bản đầu', 14, 0.5, 33.5, 0.36],
-          ['Tháng 7', 'Xây cộng đồng', 38, 0.66, 66.5, 0.36],
-          ['Tháng 8', 'Khởi động chiến dịch', 63, 0.5, 33.5, 0.7],
+          ['Tháng 6', 'Thử nghiệm bản đầu', 12, 0.5, 33.5, 0.36],
+          ['Tháng 7', 'Xây cộng đồng', 33, 0.66, 66.5, 0.36],
+          ['Tháng 8', 'Khởi động chiến dịch', 66, 0.5, 33.5, 0.7],
           ['Tháng 9', 'Trồng vườn thật', 86, 0.66, 66.5, 0.7],
         ] as const
       ).map(
@@ -189,7 +189,7 @@ export const BOOK_PAGES: BookPage[] = [
       art('city-trees', 50, 0.32, 22),
       art('city-sunflowers', 4, 0.8, 11),
       art('garden-sprout', 94, 0.88, 10),
-      { kind: 'art', src: 'flora-stand', x: 59, depth: 0.9, width: 12, mobile: { x: 50 } },
+      { kind: 'art', src: 'flora-stand', x: 50, depth: 0.88, width: 13 },
       art('city-lotus', 50, 0.98, 64),
     ],
   },
@@ -223,13 +223,13 @@ export const BOOK_PAGES: BookPage[] = [
     pops: [
       art('garden-back', 50, 0.06, 92),
       art('garden-arch', 50, 0.34, 34),
-      art('garden-sprout', 50, 0.56, 16),
-      ...[24, 34, 66, 76].map(
+      art('garden-sprout', 60, 0.76, 15),
+      ...[22, 31, 72, 81].map(
         (x, i): Pop => ({ kind: 'coin', x, depth: 0.58 + (i % 2) * 0.12, width: 10 }),
       ),
       flower('sen', 10, 0.56, 17, 3),
       flower('huongduong', 90, 0.56, 17, 1),
-      art('flora-water', 38, 0.86, 15),
+      art('flora-water', 44, 0.78, 17),
       art('garden-beds', 50, 0.98, 84),
     ],
   },
