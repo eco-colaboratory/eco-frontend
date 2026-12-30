@@ -1,23 +1,24 @@
 import type { Metadata } from 'next'
-import { Inter, Be_Vietnam_Pro } from 'next/font/google'
+import { Be_Vietnam_Pro, Paytone_One } from 'next/font/google'
 import './globals.css'
 import { Providers } from '@/lib/providers'
 import { NavigationProgress } from '@/components/navigation-progress'
 import { Toaster } from '@/components/ui/sonner'
 import { getSiteUrl, SITE } from '@/lib/seo/site'
+import { CursorGarden } from '@/components/widget/cursor-garden'
 import { ScrollToTop } from '@/components/widget/scroll-to-top'
 
 const beVietnamPro = Be_Vietnam_Pro({
   subsets: ['latin', 'vietnamese'],
   variable: '--font-be-vietnam-pro',
-  weight: ['300', '400', '500', '600', '700', '800', '900'],
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
 })
 
-const inter = Inter({
+const paytone = Paytone_One({
   subsets: ['latin', 'vietnamese'],
-  variable: '--font-inter',
-  weight: ['300', '400', '500', '600', '700', '800'],
+  variable: '--font-paytone',
+  weight: '400',
   display: 'swap',
 })
 
@@ -57,18 +58,17 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="vi" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net" />
-      </head>
-      <body
-        className={`${beVietnamPro.variable} ${inter.variable} font-sans antialiased`}
-      >
+    <html
+      lang="vi"
+      className={`${beVietnamPro.variable} ${paytone.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="font-sans antialiased">
         <Providers>
           <NavigationProgress />
           {children}
           <ScrollToTop />
+          <CursorGarden />
           <Toaster theme="light" position="bottom-center" richColors closeButton />
         </Providers>
       </body>

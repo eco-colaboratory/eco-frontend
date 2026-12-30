@@ -14,10 +14,10 @@ export function AuthBrand({ className }: AuthBrandProps) {
       <Image
         src="/assets/logo/CHAM-Flora.png"
         alt="CHẠM Flora"
-        width={150}
-        height={50}
-        className="h-12 w-auto object-contain"
-        priority
+        width={1920}
+        height={1051}
+        sizes="140px"
+        className="h-[4.5rem] w-auto"
       />
     </div>
   )

@@ -60,8 +60,8 @@ export function UserMenuDropdown({
 
   const triggerClassName =
     variant === 'block'
-      ? 'flex w-full items-center justify-center gap-1.5 rounded-full border border-bloom-green-mid/20 bg-bloom-green-mid/5 py-2 text-xs font-medium text-bloom-green-deep transition-colors hover:bg-bloom-green-mid/10 font-display'
-      : 'hidden max-w-[160px] items-center gap-1 rounded-full border border-bloom-green-mid/20 bg-bloom-green-mid/5 px-4 py-2 text-xs font-medium text-bloom-green-deep transition-colors hover:bg-bloom-green-mid/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bloom-green-mid sm:inline-flex font-display'
+      ? 'btn-game btn-paper btn-sm w-full'
+      : 'btn-game btn-paper btn-sm max-w-[8.5rem] sm:max-w-[190px]'
 
   return (
     <div ref={rootRef} className={cn('relative', className)}>
@@ -73,9 +73,9 @@ export function UserMenuDropdown({
         aria-controls={menuId}
         onClick={() => setOpen((value) => !value)}
       >
-        <span className="truncate">Xin chào {displayName}</span>
+        <span className="truncate">{displayName}</span>
         <ChevronDown
-          className={cn('h-3.5 w-3.5 shrink-0 transition-transform duration-200', open && 'rotate-180')}
+          className={cn('shrink-0 transition-transform duration-200', open && 'rotate-180')}
           aria-hidden
         />
       </button>
@@ -87,8 +87,8 @@ export function UserMenuDropdown({
             role="menu"
             aria-label="Tài khoản"
             className={cn(
-              'absolute z-[60] min-w-[168px] overflow-hidden rounded-xl border border-bloom-green-mid/15 bg-bloom-cream py-1 shadow-[0_8px_28px_rgba(26,60,40,0.12)]',
-              variant === 'block' ? 'left-0 right-0 top-full mt-2' : 'right-0 top-full mt-2',
+              'absolute z-[60] min-w-[210px] rounded-2xl border-2 border-b-[6px] border-line bg-white p-1.5 text-ink',
+              variant === 'block' ? 'left-0 right-0 top-full mt-3' : 'left-0 top-full mt-3 sm:left-auto sm:right-0',
             )}
             initial={{ opacity: 0, scale: 0.94, y: -8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -103,10 +103,10 @@ export function UserMenuDropdown({
               href="/topup"
               role="menuitem"
               onClick={() => setOpen(false)}
-              className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-xs font-medium text-bloom-green-deep transition-colors hover:bg-bloom-green-mid/10 font-display border-b border-bloom-green-mid/10"
+              className="flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-left font-semibold hover:bg-seed focus-visible:-outline-offset-2 disabled:opacity-50"
             >
-              <Coins className="h-3.5 w-3.5 text-bloom-gold" aria-hidden />
-              Nạp Coin
+              <Coins className="size-5" aria-hidden />
+              Nạp coin
             </Link>
 
             {isAdmin && (
@@ -114,10 +114,10 @@ export function UserMenuDropdown({
                 href="/admin/dashboard"
                 role="menuitem"
                 onClick={() => setOpen(false)}
-                className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-xs font-medium text-bloom-green-deep transition-colors hover:bg-bloom-green-mid/10 font-display border-b border-bloom-green-mid/10"
+                className="flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-left font-semibold hover:bg-seed focus-visible:-outline-offset-2 disabled:opacity-50"
               >
-                <LayoutDashboard className="h-3.5 w-3.5" aria-hidden />
-                Dashboard
+                <LayoutDashboard className="size-5" aria-hidden />
+                Trang quản trị
               </Link>
             )}
 
@@ -125,10 +125,10 @@ export function UserMenuDropdown({
               type="button"
               role="menuitem"
               disabled={isLoading}
-              className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-xs font-medium text-bloom-green-deep transition-colors hover:bg-bloom-green-mid/10 disabled:opacity-50 font-display"
+              className="flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-left font-semibold hover:bg-seed focus-visible:-outline-offset-2 disabled:opacity-50"
               onClick={() => void handleLogout()}
             >
-              <LogOut className="h-3.5 w-3.5" aria-hidden />
+              <LogOut className="size-5" aria-hidden />
               Đăng xuất
             </button>
           </m.div>

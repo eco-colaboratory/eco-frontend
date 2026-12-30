@@ -1,161 +1,181 @@
 @import "tailwindcss";
 
+/* next-themes gắn class .dark, nên dark: phải theo class thay vì theo hệ điều hành */
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================================================
+   CHẠM Flora design system
+   1. Tokens   2. Admin theme   3. Base   4. Components   5. Motion
+   Khu vườn và cuốn sách ở trang chủ nằm trong cham-bloom/garden.css, book.css.
+   Tên biến --bloom-* được giữ lại vì trang quản trị đang dùng.
+   ========================================================================== */
+
+/* 1. TOKENS ---------------------------------------------------------------- */
 @layer base {
   :root {
-    /* Brand Colors */
-    --brand-pink: #f58fb1;
-    --brand-magenta: #e27a9d;
-    --brand-purple: #c97b5f;
-    --brand-dark: #2c1a0b;
+    --ink: #2a1160;
+    --ink-soft: #62528c;
+    --cream: #ffffff;
+    --paper: #ffffff;
+    --night: #1c1452;
+    --sky: #6fd4ff;
+    --sky-soft: #dff5ff;
+    --lagoon: #1fd6c8;
+    --grass: #8fd63f;
+    --grass-deep: #2f8040;
+    --leaf: #37873f;
+    --leaf-dark: #286a32;
+    --seed: #e9f8e4;
+    --seed-line: #cdeac4;
+    --honey: #ffc93c;
+    --petal: #ff8fb8;
+    --petal-soft: #ffe8f0;
+    --line: #e2e6f0;
 
-    /* Base */
-    --background: #fffaf2;
-    --foreground: #2f2416;
+    /* Bí danh trang quản trị đang dùng */
+    --bloom-green-deep: var(--ink);
+    --bloom-green-mid: var(--leaf);
+    --bloom-green-light: #f3fbf0;
+    --bloom-green-mist: var(--seed);
+    --bloom-cream: #f7f9fd;
+    --bloom-gold: var(--honey);
+    --bloom-dark: var(--night);
+    --bloom-accent-mint: #46b450;
+    --bloom-petal: var(--petal);
+    --bloom-petal-soft: var(--petal-soft);
 
-    /* Primary */
-    --primary: #e3a11d;
-    --primary-foreground: #fffaf2;
-
-    /* Secondary */
-    --secondary: #f9dfcf;
-    --secondary-foreground: #533621;
-
-    /* Accent */
-    --accent: #82bf47;
-    --accent-foreground: #18320f;
-
-    /* Muted */
-    --muted: #fdf0df;
-    --muted-foreground: #8a6c4f;
-
-    /* Destructive */
-    --destructive: #ef4444;
+    /* Token shadcn */
+    --background: #ffffff;
+    --foreground: var(--ink);
+    --primary: var(--leaf);
+    --primary-foreground: #ffffff;
+    --secondary: var(--seed);
+    --secondary-foreground: #256233;
+    --accent: var(--seed);
+    --accent-foreground: #256233;
+    --muted: #f3f5fa;
+    --muted-foreground: #62528c;
+    --destructive: #d2333f;
     --destructive-foreground: #ffffff;
+    --border: var(--line);
+    --input: #ccd3e2;
+    --ring: var(--leaf);
+    --card: #ffffff;
+    --card-foreground: var(--ink);
+    --popover: #ffffff;
+    --popover-foreground: var(--ink);
+    --radius: 0.75rem;
 
-    /* Border & Input */
-    --border: #f1dcc4;
-    --input: #f1dcc4;
-    --ring: #e3a11d;
+    --chart-1: #37873f;
+    --chart-2: #1597c9;
+    --chart-3: #e79a12;
+    --chart-4: #e0568b;
+    --chart-5: #7a5bd6;
 
-    /* Card */
-    --card: #fffdf8;
-    --card-foreground: #2f2416;
-
-    /* Popover */
-    --popover: #fffdf8;
-    --popover-foreground: #2f2416;
-
-    /* Border Radius */
-    --radius: 0.5rem;
-
-    /* CHẠM Flora — Honey, petal, leaf palette */
-    --bloom-green-deep: #4f3516;
-    --bloom-green-mid: #e3a11d;
-    --bloom-green-light: #fff6e8;
-    --bloom-green-mist: #fcead5;
-    --bloom-cream: #fffaf2;
-    --bloom-gold: #ffcb45;
-    --bloom-dark: #2c1a0b;
-    --bloom-accent-mint: #82bf47;
-    --bloom-petal: #f58fb1;
-    --bloom-petal-soft: #fde0e8;
-
-    /* Admin shell + charts (shadcn sidebar / recharts) */
-    --chart-1: oklch(0.646 0.222 41.116);
-    --chart-2: oklch(0.6 0.118 184.704);
-    --chart-3: oklch(0.398 0.07 227.392);
-    --chart-4: oklch(0.828 0.189 84.429);
-    --chart-5: oklch(0.769 0.188 70.08);
-    --sidebar: #fffdf8;
-    --sidebar-foreground: #533621;
-    --sidebar-primary: #e3a11d;
-    --sidebar-primary-foreground: #fffaf2;
-    --sidebar-accent: #fff2e2;
-    --sidebar-accent-foreground: #533621;
-    --sidebar-border: #f1dcc4;
-    --sidebar-ring: #e7b65a;
+    --sidebar: #ffffff;
+    --sidebar-foreground: var(--ink);
+    --sidebar-primary: var(--leaf);
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: var(--seed);
+    --sidebar-accent-foreground: #256233;
+    --sidebar-border: var(--line);
+    --sidebar-ring: var(--leaf);
   }
-
-
 
   .dark {
-    --background: #201409;
-    --foreground: #fff8ef;
+    --bloom-green-deep: #f1edff;
+    --bloom-green-light: #251c5c;
+    --bloom-green-mist: #30266e;
+    --bloom-cream: #1c1548;
+    --bloom-petal-soft: #4a2450;
+    --background: #140f38;
+    --foreground: #f1edff;
+    --primary: #58b862;
+    --primary-foreground: #0d2411;
+    --secondary: #2c2366;
+    --secondary-foreground: #f1edff;
+    --accent: #2c2366;
+    --accent-foreground: #f1edff;
+    --muted: #211a52;
+    --muted-foreground: #b9afdf;
+    --destructive: #ff7a80;
+    --destructive-foreground: #2a0c12;
+    --border: #352b72;
+    --input: #453a87;
+    --ring: #58b862;
+    --card: #1c1548;
+    --card-foreground: #f1edff;
+    --popover: #1c1548;
+    --popover-foreground: #f1edff;
 
-    --primary: #ffcb45;
-    --primary-foreground: #2c1a0b;
+    --chart-1: #58b862;
+    --chart-2: #4cc0ec;
+    --chart-3: #ffc93c;
+    --chart-4: #ff8fb8;
+    --chart-5: #a78bfa;
 
-    --secondary: #56331f;
-    --secondary-foreground: #fff2e2;
-
-    --accent: #82bf47;
-    --accent-foreground: #102309;
-
-    --muted: #382315;
-    --muted-foreground: #d9bfa2;
-
-    --border: #5d3c24;
-    --input: #5d3c24;
-    --ring: #ffcb45;
-
-    --card: #2a1a0d;
-    --card-foreground: #fff8ef;
-
-    --popover: #2a1a0d;
-    --popover-foreground: #fff8ef;
-
-    --chart-1: oklch(0.488 0.243 264.376);
-    --chart-2: oklch(0.696 0.17 162.48);
-    --chart-3: oklch(0.769 0.188 70.08);
-    --chart-4: oklch(0.627 0.265 303.9);
-    --chart-5: oklch(0.645 0.246 16.439);
-    --sidebar: #2a1a0d;
-    --sidebar-foreground: #fff2e2;
-    --sidebar-primary: #ffcb45;
-    --sidebar-primary-foreground: #2c1a0b;
-    --sidebar-accent: #4a2d1a;
-    --sidebar-accent-foreground: #fff2e2;
-    --sidebar-border: #5d3c24;
-    --sidebar-ring: #ffcb45;
+    --sidebar: #1c1548;
+    --sidebar-foreground: #f1edff;
+    --sidebar-primary: #58b862;
+    --sidebar-primary-foreground: #0d2411;
+    --sidebar-accent: #2c2366;
+    --sidebar-accent-foreground: #f1edff;
+    --sidebar-border: #352b72;
+    --sidebar-ring: #58b862;
   }
-
-
 }
 
-@theme {
-  --color-brand-pink: var(--brand-pink);
-  --color-brand-magenta: var(--brand-magenta);
-  --color-brand-purple: var(--brand-purple);
-  --color-brand-dark: var(--brand-dark);
+/* `inline`: utility trỏ thẳng vào biến gốc nên theme con chỉ cần đổi biến gốc,
+   không phải khai báo lại từng --color-*. */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-sky-game: var(--sky);
+  --color-sky-soft: var(--sky-soft);
+  --color-grass: var(--grass);
+  --color-grass-deep: var(--grass-deep);
+  --color-leaf: var(--leaf);
+  --color-seed: var(--seed);
+  --color-seed-line: var(--seed-line);
+  --color-honey: var(--honey);
+  --color-petal: var(--petal);
+  --color-petal-soft: var(--petal-soft);
+  --color-night: var(--night);
+  --color-lagoon: var(--lagoon);
+  --color-line: var(--line);
+
+  --color-bloom-green-deep: var(--bloom-green-deep);
+  --color-bloom-green-mid: var(--bloom-green-mid);
+  --color-bloom-green-light: var(--bloom-green-light);
+  --color-bloom-green-mist: var(--bloom-green-mist);
+  --color-bloom-cream: var(--bloom-cream);
+  --color-bloom-gold: var(--bloom-gold);
+  --color-bloom-dark: var(--bloom-dark);
+  --color-bloom-accent-mint: var(--bloom-accent-mint);
+  --color-bloom-petal: var(--bloom-petal);
+  --color-bloom-petal-soft: var(--bloom-petal-soft);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
-
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
-
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
-
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
-
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -174,141 +194,27 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
 
-  --color-bloom-green-deep: var(--bloom-green-deep);
-  --color-bloom-green-mid: var(--bloom-green-mid);
-  --color-bloom-green-light: var(--bloom-green-light);
-  --color-bloom-green-mist: var(--bloom-green-mist);
-  --color-bloom-cream: var(--bloom-cream);
-  --color-bloom-gold: var(--bloom-gold);
-  --color-bloom-dark: var(--bloom-dark);
-  --color-bloom-accent-mint: var(--bloom-accent-mint);
-  --color-bloom-petal: var(--bloom-petal);
-  --color-bloom-petal-soft: var(--bloom-petal-soft);
-
-  --font-sans: var(--font-be-vietnam-pro), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-be-vietnam-pro), var(--font-inter), sans-serif;
-  --font-hero: var(--font-be-vietnam-pro), var(--font-inter), sans-serif;
+  --font-sans: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-paytone), var(--font-be-vietnam-pro), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* ==========================================
-   ADMIN THEME SPECIFIC OVERRIDES (BLOOM GREEN)
-   ========================================== */
+/* 2. ADMIN THEME ----------------------------------------------------------- */
+/* Trang quản trị dùng chung bảng màu, nền xám nhạt để thẻ trắng nổi lên. */
 .admin-theme {
-  /* Bộ biến CSS tùy chỉnh hệ thống */
-  --background: var(--bloom-cream);
-  --foreground: var(--bloom-green-deep);
-  --primary: var(--bloom-green-mid);
-  --primary-foreground: var(--bloom-dark);
-  --secondary: var(--bloom-petal-soft);
-  --secondary-foreground: var(--bloom-green-deep);
-  --accent: var(--bloom-green-mist);
-  --accent-foreground: var(--bloom-green-deep);
-  --muted: var(--bloom-green-light);
-  --muted-foreground: color-mix(in srgb, var(--bloom-green-deep) 70%, transparent);
-  --border: color-mix(in srgb, var(--bloom-gold) 28%, white);
-  --input: color-mix(in srgb, var(--bloom-gold) 20%, white);
-  --ring: var(--bloom-green-mid);
-  --card: #fffdf8;
-  --card-foreground: var(--bloom-green-deep);
-  --popover: #ffffff;
-  --popover-foreground: var(--bloom-green-deep);
-
-  --sidebar: #ffffff;
-  --sidebar-foreground: var(--bloom-green-deep);
-  --sidebar-primary: var(--bloom-green-mid);
-  --sidebar-primary-foreground: var(--bloom-dark);
-  --sidebar-accent: var(--bloom-petal-soft);
-  --sidebar-accent-foreground: var(--bloom-green-deep);
-  --sidebar-border: color-mix(in srgb, var(--bloom-gold) 24%, white);
-  --sidebar-ring: color-mix(in srgb, var(--bloom-green-mid) 45%, transparent);
-
-  /* Ghi đè trực tiếp các biến màu sắc của Tailwind v4 */
-  --color-background: var(--bloom-cream);
-  --color-foreground: var(--bloom-green-deep);
-  --color-primary: var(--bloom-green-mid);
-  --color-primary-foreground: var(--bloom-dark);
-  --color-secondary: var(--bloom-petal-soft);
-  --color-secondary-foreground: var(--bloom-green-deep);
-  --color-accent: var(--bloom-green-mist);
-  --color-accent-foreground: var(--bloom-green-deep);
-  --color-muted: var(--bloom-green-light);
-  --color-muted-foreground: color-mix(in srgb, var(--bloom-green-deep) 70%, transparent);
-  --color-border: color-mix(in srgb, var(--bloom-gold) 28%, white);
-  --color-input: color-mix(in srgb, var(--bloom-gold) 20%, white);
-  --color-ring: var(--bloom-green-mid);
-  --color-card: #fffdf8;
-  --color-card-foreground: var(--bloom-green-deep);
-  --color-popover: #ffffff;
-  --color-popover-foreground: var(--bloom-green-deep);
-
-  --color-sidebar: #ffffff;
-  --color-sidebar-foreground: var(--bloom-green-deep);
-  --color-sidebar-primary: var(--bloom-green-mid);
-  --color-sidebar-primary-foreground: var(--bloom-dark);
-  --color-sidebar-accent: var(--bloom-petal-soft);
-  --color-sidebar-accent-foreground: var(--bloom-green-deep);
-  --color-sidebar-border: color-mix(in srgb, var(--bloom-gold) 24%, white);
-  --color-sidebar-ring: color-mix(in srgb, var(--bloom-green-mid) 45%, transparent);
+  --background: #f7f9fd;
 }
 
 .dark .admin-theme {
-  /* Bộ biến CSS tùy chỉnh hệ thống */
-  --background: var(--bloom-dark);
-  --foreground: var(--bloom-green-light);
-  --primary: var(--bloom-gold);
-  --primary-foreground: var(--bloom-dark);
-  --secondary: color-mix(in srgb, var(--bloom-petal) 20%, #2c1a0b);
-  --secondary-foreground: var(--bloom-green-light);
-  --accent: color-mix(in srgb, var(--bloom-accent-mint) 24%, #2c1a0b);
-  --accent-foreground: var(--bloom-green-light);
-  --muted: color-mix(in srgb, var(--bloom-green-deep) 38%, #201409);
-  --muted-foreground: color-mix(in srgb, var(--bloom-green-light) 74%, transparent);
-  --border: color-mix(in srgb, var(--bloom-gold) 18%, #5d3c24);
-  --input: color-mix(in srgb, var(--bloom-gold) 16%, #5d3c24);
-  --ring: var(--bloom-gold);
-  --card: color-mix(in srgb, var(--bloom-dark) 82%, #382315);
-  --card-foreground: var(--bloom-green-light);
-  --popover: color-mix(in srgb, var(--bloom-dark) 82%, #382315);
-  --popover-foreground: var(--bloom-green-light);
-
-  --sidebar: color-mix(in srgb, var(--bloom-dark) 88%, #24160a);
-  --sidebar-foreground: var(--bloom-green-light);
-  --sidebar-primary: var(--bloom-gold);
-  --sidebar-primary-foreground: var(--bloom-dark);
-  --sidebar-accent: color-mix(in srgb, var(--bloom-petal) 16%, #2c1a0b);
-  --sidebar-accent-foreground: var(--bloom-green-light);
-  --sidebar-border: color-mix(in srgb, var(--bloom-gold) 18%, #5d3c24);
-  --sidebar-ring: color-mix(in srgb, var(--bloom-gold) 42%, transparent);
-
-  /* Ghi đè trực tiếp các biến màu sắc của Tailwind v4 */
-  --color-background: var(--bloom-dark);
-  --color-foreground: var(--bloom-green-light);
-  --color-primary: var(--bloom-gold);
-  --color-primary-foreground: var(--bloom-dark);
-  --color-secondary: color-mix(in srgb, var(--bloom-petal) 20%, #2c1a0b);
-  --color-secondary-foreground: var(--bloom-green-light);
-  --color-accent: color-mix(in srgb, var(--bloom-accent-mint) 24%, #2c1a0b);
-  --color-accent-foreground: var(--bloom-green-light);
-  --color-muted: color-mix(in srgb, var(--bloom-green-deep) 38%, #201409);
-  --color-muted-foreground: color-mix(in srgb, var(--bloom-green-light) 74%, transparent);
-  --color-border: color-mix(in srgb, var(--bloom-gold) 18%, #5d3c24);
-  --color-input: color-mix(in srgb, var(--bloom-gold) 16%, #5d3c24);
-  --color-ring: var(--bloom-gold);
-  --color-card: color-mix(in srgb, var(--bloom-dark) 82%, #382315);
-  --color-card-foreground: var(--bloom-green-light);
-  --color-popover: color-mix(in srgb, var(--bloom-dark) 82%, #382315);
-  --color-popover-foreground: var(--bloom-green-light);
-
-  --color-sidebar: color-mix(in srgb, var(--bloom-dark) 88%, #24160a);
-  --color-sidebar-foreground: var(--bloom-green-light);
-  --color-sidebar-primary: var(--bloom-gold);
-  --color-sidebar-primary-foreground: var(--bloom-dark);
-  --color-sidebar-accent: color-mix(in srgb, var(--bloom-petal) 16%, #2c1a0b);
-  --color-sidebar-accent-foreground: var(--bloom-green-light);
-  --color-sidebar-border: color-mix(in srgb, var(--bloom-gold) 18%, #5d3c24);
-  --color-sidebar-ring: color-mix(in srgb, var(--bloom-gold) 42%, transparent);
+  --background: #140f38;
 }
 
+.admin-theme h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* 3. BASE ------------------------------------------------------------------ */
 @layer base {
   * {
     @apply border-border;
@@ -318,158 +224,184 @@
     @apply bg-background text-foreground;
   }
 
-  .cham-bloom-page {
-    scroll-behavior: smooth;
+  .flora {
     position: relative;
+    min-height: 100svh;
+    overflow-x: clip;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.65;
   }
 
-  .cham-bloom-page::before {
-    content: '';
-    pointer-events: none;
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    opacity: 0.035;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  .flora :is(h1, h2, h3) {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
   }
 
-  .cham-bloom-page [id] {
-    scroll-margin-top: 5rem;
+  .flora h1 { font-size: clamp(2rem, 4.4vw, 3.5rem); }
+  .flora h2 { font-size: clamp(1.85rem, 3.8vw, 3.1rem); }
+  .flora h3 { font-size: 1.3rem; line-height: 1.25; letter-spacing: 0; }
+  .flora p { text-wrap: pretty; }
+
+  .flora [id] {
+    scroll-margin-top: 6rem;
   }
 
-  .cham-bloom-page ::selection {
-    background-color: var(--bloom-gold);
-    color: var(--bloom-dark);
-  }
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
+  .flora ::selection {
+    background: var(--honey);
+    color: var(--ink);
   }
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.6s ease-out forwards;
-}
-
-@keyframes fadeInOverlay {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
+  .flora :is(a, button, summary, input, [tabindex="0"]):focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
   }
 }
 
-.animate-fade-in-overlay {
-  animation: fadeInOverlay 0.4s ease-out forwards;
+/* 4. COMPONENTS ------------------------------------------------------------ */
+@layer components {
+  .wrap {
+    width: min(1160px, 100% - 2.5rem);
+    margin-inline: auto;
+  }
+
+  /* Nút: mặc định xanh lá có mép dưới đậm, .btn-paper là nút phụ nền trắng */
+  .btn-game {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 3rem;
+    padding: 0.35rem 1.4rem calc(0.35rem + 4px);
+    border: 0;
+    border-radius: 0.75rem;
+    background: var(--leaf);
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: inset 0 -4px var(--leaf-dark);
+    transition: background-color 0.15s, transform 0.12s, box-shadow 0.12s;
+  }
+  .btn-game:hover:not(:disabled) { background: #3d9246; }
+  .btn-game:active:not(:disabled) { transform: translateY(2px); box-shadow: inset 0 -2px var(--leaf-dark); }
+  .btn-game:disabled { opacity: 0.6; cursor: not-allowed; }
+  .btn-game svg { width: 1.2em; height: 1.2em; flex: none; }
+
+  .btn-paper {
+    padding-block: 0.35rem;
+    background: #ffffff;
+    color: var(--grass-deep);
+    box-shadow: none;
+  }
+  .btn-paper:hover:not(:disabled) { background: #edf8ec; }
+  .btn-paper:active:not(:disabled) { box-shadow: none; }
+  :is(.sheet, .on-white) .btn-paper { background: var(--seed); }
+  :is(.sheet, .on-white) .btn-paper:hover:not(:disabled) { background: #d8f1d0; }
+
+  .btn-sm {
+    min-height: 2.75rem;
+    padding-inline: 1.1rem;
+    font-size: 0.97rem;
+  }
+
+  /* Khối nội dung trắng, mép dưới dày kiểu Duolingo */
+  .sheet {
+    border: 2px solid var(--line);
+    border-bottom-width: 6px;
+    border-radius: 1.25rem;
+    background: #ffffff;
+    color: var(--ink);
+  }
+
+  .step-number {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    flex: none;
+    border-radius: 0.9rem;
+    background: var(--honey);
+    box-shadow: inset 0 -4px #e79a12;
+    padding-bottom: 4px;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+
+  .field {
+    height: 3rem;
+    border: 2px solid #ccd3e2;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 1rem;
+    box-shadow: none;
+  }
+  .field::placeholder { color: #75698f; }
+  .field:focus-visible {
+    border-color: var(--leaf);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--seed-line);
+  }
+
+  .link {
+    font-weight: 700;
+    color: var(--grass-deep);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--seed-line);
+  }
+  .link:hover { text-decoration-color: currentColor; }
+
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+}
+
+/* Con trỏ của Flora, bật bởi CursorGarden. Ô nhập chữ vẫn giữ con trỏ chữ. */
+@media (hover: hover) and (pointer: fine) {
+  html[data-cursor='flora'] {
+    cursor: url('/assets/garden/cursor-arrow.png') 5 5, auto;
+  }
+  html[data-cursor='flora'] :is(a, button, summary, label, [role='button'], [role='menuitem']):not(:disabled) {
+    cursor: url('/assets/garden/cursor-hand.png') 15 3, pointer;
+  }
+}
+
+/* 5. MOTION ---------------------------------------------------------------- */
+@keyframes sway {
+  0%, 100% { transform: rotate(-1.2deg); }
+  50% { transform: rotate(1.4deg); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes nav-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 @layer utilities {
-  .font-hero {
-    font-family: var(--font-hero);
-  }
-
-  .bloom-headline-accent {
-    background: linear-gradient(135deg, var(--bloom-gold) 0%, #f5b52f 36%, var(--bloom-petal) 68%, var(--bloom-accent-mint) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    @apply bg-clip-text text-transparent;
-  }
-
-  .bloom-gradient-readmore {
-    background: linear-gradient(90deg, #8c6a43 0%, #d69b35 52%, #7aa93f 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    @apply bg-clip-text text-transparent;
-  }
-
-  .bloom-section-band {
-    @apply relative overflow-hidden rounded-3xl border border-white/40 bg-gradient-to-br from-white/75 via-bloom-green-light/90 to-bloom-petal-soft/55 px-6 py-14 shadow-inner backdrop-blur-sm sm:px-10 md:py-16;
-  }
-
-  .bloom-step-pill {
-    @apply inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/20 px-5 py-2.5 text-sm font-medium text-bloom-green-deep shadow-sm backdrop-blur-md;
-  }
-
-  .bloom-step-index {
-    @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-bloom-green-mid/15 font-sans text-xs font-semibold tabular-nums text-bloom-green-mid;
-  }
-
-  .bloom-tag-chip {
-    @apply inline-flex items-center rounded-full border border-bloom-green-mid/25 bg-white/70 px-3 py-1 text-xs font-medium text-bloom-green-deep backdrop-blur-sm;
-  }
-
-  .bloom-pull-accent {
-    @apply border-l-[3px] border-bloom-gold/70 pl-5;
-  }
-
-  .bloom-journey-node {
-    @apply flex size-14 items-center justify-center rounded-2xl border border-white/35 bg-white/70 text-bloom-green-mid shadow-md shadow-bloom-green-deep/10 backdrop-blur-md duration-300 ease-out;
-    transition-property: transform, box-shadow;
-  }
-
-  .bloom-marquee-track {
-    animation: bloomMarquee 32s linear infinite;
-  }
-
-  .bloom-timeline-rail {
-    @apply absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-bloom-green-mid/10 via-bloom-gold/35 to-bloom-green-mid/10 md:left-1/2 md:-translate-x-px;
-  }
-
-  .bloom-bento-featured {
-    @apply md:col-span-2 md:row-span-2;
-  }
-
-  .bloom-zigzag-item {
-    @apply relative border-t border-bloom-green-mid/15 pt-6 transition-colors duration-300 hover:border-bloom-gold/30 md:pt-8;
-  }
-}
-
-@keyframes bloomMarquee {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes adminNavProgress {
-  from {
-    width: 0%;
-  }
-
-  to {
-    width: 100%;
-  }
-}
-
-@layer utilities {
+  .animate-sway { animation: sway 5s ease-in-out infinite; transform-origin: 50% 92%; }
+  .animate-fade-up { animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
   .animate-admin-nav-progress {
-    animation: adminNavProgress 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .animate-admin-nav-progress {
-      animation-duration: 0.01ms;
-    }
+    transform-origin: 0 50%;
+    animation: nav-progress 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 }
 
-/* ==========================================
-   RADIX UI SHEET MOTION OVERRIDES
-   ========================================== */
-
+/* Sheet (Radix) ------------------------------------------------------------ */
 /* Keyframes cho Sheet trượt từ dưới lên (side="bottom") */
 @keyframes slideInBottom {
   from {
@@ -551,199 +483,13 @@
   animation: slideOutRight 280ms cubic-bezier(0.32, 0.94, 0.6, 1) forwards;
 }
 
-/* ==========================================
-   CHẠM FLORA — GAME STYLE 3D & ORGANIC UTILITIES
-   ========================================== */
-
-.bloom-btn-3d {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  font-weight: 800;
-  font-family: var(--font-display), sans-serif;
-  transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  transform: translateY(0);
-  cursor: pointer;
-  user-select: none;
-}
-.bloom-btn-3d:focus-visible {
-  outline: 3px dashed var(--bloom-green-deep);
-  outline-offset: 4px;
-}
-
-.bloom-btn-3d-primary {
-  background: linear-gradient(135deg, var(--bloom-gold) 0%, #f5b52f 100%);
-  color: var(--bloom-green-deep);
-  border: 2.5px solid var(--bloom-green-deep);
-  box-shadow: 0 5px 0 var(--bloom-green-deep), 0 10px 20px rgba(79, 53, 22, 0.18);
-}
-.bloom-btn-3d-primary:hover {
-  transform: translateY(2px);
-  box-shadow: 0 3px 0 var(--bloom-green-deep), 0 6px 12px rgba(79, 53, 22, 0.22);
-}
-.bloom-btn-3d-primary:active {
-  transform: translateY(5px);
-  box-shadow: 0 0px 0 var(--bloom-green-deep), 0 2px 4px rgba(79, 53, 22, 0.12);
-}
-
-.bloom-btn-3d-outline {
-  background-color: var(--bloom-cream);
-  color: var(--bloom-green-deep);
-  border: 2.5px solid var(--bloom-green-deep);
-  box-shadow: 0 5px 0 var(--bloom-green-deep), 0 10px 18px rgba(79, 53, 22, 0.08);
-}
-.bloom-btn-3d-outline:hover {
-  background-color: var(--bloom-green-light);
-  transform: translateY(2px);
-  box-shadow: 0 3px 0 var(--bloom-green-deep), 0 5px 10px rgba(79, 53, 22, 0.1);
-}
-.bloom-btn-3d-outline:active {
-  transform: translateY(5px);
-  box-shadow: 0 0px 0 var(--bloom-green-deep), 0 2px 4px rgba(79, 53, 22, 0.05);
-}
-
-.bloom-btn-3d-petal {
-  background: linear-gradient(135deg, var(--bloom-petal) 0%, var(--brand-magenta) 100%);
-  color: var(--bloom-green-deep);
-  border: 2.5px solid var(--bloom-green-deep);
-  box-shadow: 0 5px 0 var(--bloom-green-deep), 0 10px 20px rgba(245, 143, 177, 0.25);
-}
-.bloom-btn-3d-petal:hover {
-  transform: translateY(2px);
-  box-shadow: 0 3px 0 var(--bloom-green-deep), 0 6px 12px rgba(245, 143, 177, 0.3);
-}
-.bloom-btn-3d-petal:active {
-  transform: translateY(5px);
-  box-shadow: 0 0px 0 var(--bloom-green-deep), 0 2px 4px rgba(245, 143, 177, 0.15);
-}
-
-.bloom-btn-3d-mint {
-  background: linear-gradient(135deg, var(--bloom-accent-mint) 0%, #6eab34 100%);
-  color: var(--bloom-green-deep);
-  border: 2.5px solid var(--bloom-green-deep);
-  box-shadow: 0 5px 0 var(--bloom-green-deep), 0 10px 20px rgba(130, 191, 71, 0.25);
-}
-.bloom-btn-3d-mint:hover {
-  transform: translateY(2px);
-  box-shadow: 0 3px 0 var(--bloom-green-deep), 0 6px 12px rgba(130, 191, 71, 0.3);
-}
-.bloom-btn-3d-mint:active {
-  transform: translateY(5px);
-  box-shadow: 0 0px 0 var(--bloom-green-deep), 0 2px 4px rgba(130, 191, 71, 0.15);
-}
-
-.bloom-card-3d {
-  border: 2.5px solid var(--bloom-green-deep);
-  border-radius: 2rem;
-  background-color: #fffdf8;
-  box-shadow: 0 6px 0 var(--bloom-green-deep), 0 12px 28px rgba(79, 53, 22, 0.06);
-  transition: all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.15);
-}
-
-.bloom-card-hover-transition {
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
-}
-
-.bloom-card-3d-interactive:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 0 var(--bloom-green-deep), 0 16px 32px rgba(79, 53, 22, 0.1);
-}
-.bloom-card-3d-interactive:active {
-  transform: translateY(2px);
-  box-shadow: 0 4px 0 var(--bloom-green-deep), 0 6px 12px rgba(79, 53, 22, 0.08);
-}
-
-.bloom-text-shadow {
-  text-shadow: 1.5px 1.5px 0px rgba(79, 53, 22, 0.15);
-}
-.bloom-text-shadow-heavy {
-  text-shadow: 3px 3px 0px var(--bloom-green-deep);
-}
-
-@keyframes bloomSway {
-  0%, 100% { transform: rotate(-3deg); }
-  50% { transform: rotate(3deg); }
-}
-.animate-bloom-sway {
-  animation: bloomSway 4s ease-in-out infinite;
-}
-
-@keyframes bloomFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-.animate-bloom-float {
-  animation: bloomFloat 5s ease-in-out infinite;
-}
-
-@keyframes bloomSpinSlow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-.animate-bloom-spin-slow {
-  animation: bloomSpinSlow 20s linear infinite;
-}
-
-@keyframes bloomBounceGlow {
-  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(255, 203, 69, 0.2)); }
-  50% { transform: scale(1.05); filter: drop-shadow(0 0 15px rgba(255, 203, 69, 0.6)); }
-}
-.animate-bloom-bounce-glow {
-  animation: bloomBounceGlow 3s ease-in-out infinite;
-}
-
-/* ==========================================
-   SCROLL-DRIVEN PARALLAX ANIMATIONS (OVERDRIVE)
-   ========================================== */
-@supports (animation-timeline: scroll()) {
-  @keyframes scrollRotateCW {
-    to { transform: rotate(360deg); }
-  }
-  @keyframes scrollRotateCCW {
-    to { transform: rotate(-360deg); }
-  }
-  @keyframes scrollParallaxMascot {
-    to { transform: translateY(-48px) scale(0.96); }
-  }
-  @keyframes scrollParallaxGlow {
-    to { transform: translateY(80px); }
-  }
-
-  .scroll-rotate-cw {
-    animation: scrollRotateCW linear both;
-    animation-timeline: scroll(root);
-    animation-range: entry 0% exit 100%;
-  }
-  .scroll-rotate-ccw {
-    animation: scrollRotateCCW linear both;
-    animation-timeline: scroll(root);
-    animation-range: entry 0% exit 100%;
-  }
-  .scroll-parallax-mascot {
-    animation: scrollParallaxMascot linear both;
-    animation-timeline: scroll(root);
-    animation-range: entry 0% exit 100%;
-  }
-  .scroll-parallax-glow {
-    animation: scrollParallaxGlow linear both;
-    animation-timeline: scroll(root);
-    animation-range: entry 0% exit 100%;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .animate-bloom-spin-slow,
-  .animate-bloom-float,
-  .animate-bloom-sway,
-  .animate-bloom-bounce-glow,
-  .scroll-rotate-cw,
-  .scroll-rotate-ccw,
-  .scroll-parallax-mascot,
-  .scroll-parallax-glow {
-    animation: none !important;
-    transform: none !important;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
-

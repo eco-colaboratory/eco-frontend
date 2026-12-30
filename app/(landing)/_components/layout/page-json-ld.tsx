@@ -17,7 +17,7 @@ export async function PageJsonLd() {
         sameAs: [contact.facebookUrl],
         logo: {
           '@type': 'ImageObject',
-          url: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=512&q=80',
+          url: `${siteUrl.replace(/\/$/, '')}/assets/logo/CHAM-Flora.png`,
         },
       },
     ],

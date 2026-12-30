@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import { Eye, EyeOff } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
 import { useLandingAuth } from '@/hooks/useLandingAuth'
@@ -63,7 +62,7 @@ export function RegisterForm({ onSuccess }: RegisterFormProps) {
     <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
       {error ? (
         <p
-          className="rounded-2xl border border-red-200/80 bg-red-50 px-3 py-2.5 text-center text-xs text-red-700"
+          className="rounded-2xl bg-[#ffe1de] px-4 py-3 text-[0.95rem] text-[#8f1f1f]"
           role="alert"
         >
           {error}
@@ -169,13 +168,13 @@ export function RegisterForm({ onSuccess }: RegisterFormProps) {
         </div>
       </AuthFormField>
 
-      <Button
+      <button
         type="submit"
         disabled={isLoading}
-        className="mt-1 h-11 w-full rounded-2xl bg-bloom-green-mid font-display text-sm font-semibold text-white shadow-[0_4px_14px_rgba(27,138,66,0.35)] hover:bg-bloom-green-deep disabled:opacity-60"
+        className="btn-game mt-2 w-full"
       >
         {isLoading ? 'Đang tạo tài khoản…' : 'Tạo tài khoản'}
-      </Button>
+      </button>
     </form>
   )
 }
@@ -192,7 +191,7 @@ function PasswordToggle({
   return (
     <button
       type="button"
-      className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-lg p-2 text-bloom-green-deep/45 transition-colors hover:bg-white/80 hover:text-bloom-green-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-bloom-green-mid"
+      className="absolute right-0.5 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-xl text-ink-soft hover:text-ink focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-ink"
       onClick={onToggle}
       disabled={disabled}
       aria-label={visible ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}

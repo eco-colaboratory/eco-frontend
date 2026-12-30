@@ -5,7 +5,7 @@ import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
 
 export const authFieldClass =
-  'h-11 rounded-2xl border-0 bg-bloom-green-light/50 font-sans shadow-none ring-1 ring-bloom-green-mid/15 placeholder:text-gray-400 focus-visible:ring-2 focus-visible:ring-bloom-green-mid/40'
+  'field w-full px-4 md:text-base'
 
 type AuthFormFieldProps = {
   id: string
@@ -18,12 +18,12 @@ type AuthFormFieldProps = {
 export function AuthFormField({ id, label, error, children, className }: AuthFormFieldProps) {
   return (
     <div className={cn('space-y-1.5', className)}>
-      <Label htmlFor={id} className="font-sans text-xs font-medium text-bloom-green-deep/80">
+      <Label htmlFor={id} className="text-[0.95rem] font-semibold text-ink">
         {label}
       </Label>
       {children}
       {error ? (
-        <p className="font-sans text-[11px] text-red-600" role="alert">
+        <p className="text-[0.9rem] text-[#a92525]" role="alert">
           {error}
         </p>
       ) : null}
