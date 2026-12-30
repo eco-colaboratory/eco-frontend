@@ -1,63 +1,29 @@
-/**
- * Single source of truth for CHẠM Flora landing copy.
- * Image placeholders — replace under /public/images/cham-bloom/ when assets arrive:
- *   hero-poster.webp, vision.webp, mission.webp, og-cover.webp
- */
-export const HERO_VIDEO_URL =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260330_153826_e9005cf7-a1c7-4c7d-886f-fea22d644a9c.mp4'
-
-const unsplash = (id: string, w = 1200) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`
-
-export type TierHighlight = 'base' | 'gold'
-
+/** Nguồn nội dung duy nhất của landing CHẠM Flora. */
 export interface ChamBloomContent {
-  hero: {
-    videoUrl: string
-    posterSrc: string
-    badge: string
-    headline: [string, string]
-    tagline: string
-    primaryCta: string
-    secondaryCta: string
-    partnersPill: string
-    partners: string[]
-  }
-  about: {
-    label: string
-    title: string
-    intro: string
-    cards: { icon: string; title: string; description: string }[]
-  }
-  vision: { title: string; body: string; imageSrc: string; imageAlt: string }
-  mission: { title: string; body: string; imageSrc: string; imageAlt: string }
-  coreIdea: {
-    headline: string
-    headlineGold: string
-    steps: string[]
-  }
-  achievements: {
-    label: string
-    title: string
-    items: { title: string; subtitle: string; badge: string }[]
-  }
+  hero: { headline: string; tagline: string }
+  about: { title: string; intro: string; cards: { title: string; description: string }[] }
+  vision: { title: string; body: string }
+  mission: { title: string; body: string }
+  coreIdea: string
+  partners: string[]
   roadmap: {
-    label: string
     title: string
     items: { month: string; title: string; description: string }[]
   }
-  tiers: { name: string; slug: string; teaser: string; highlight: TierHighlight }[]
+  tiers: {
+    name: string
+    slug: string
+    teaser: string
+    summary: string
+  }[]
   fundUsage: { title: string; bullets: string[] }
   sponsorshipCategories: { title: string; contribution: string; description: string }[]
   valueProp: {
-    label: string
     title: string
     intro: string
-    cards: { title: string; description: string; bullets: string[] }[]
+    cards: { title: string; description: string }[]
   }
   benefits: {
-    label: string
-    title: string
     tierNames: string[]
     rows: Array<
       | { kind: 'section'; label: string }
@@ -83,42 +49,30 @@ export interface ChamBloomContent {
 
 export const CHAM_BLOOM_CONTENT: ChamBloomContent = {
   hero: {
-    videoUrl: HERO_VIDEO_URL,
-    posterSrc: unsplash('photo-1490750967868-88aa4486c946', 1920),
-    badge: 'CHẠM Flora · Trải nghiệm sống xanh của thế hệ mới',
-    headline: ['Gieo nên một khu vườn thật', 'từ những hành động xanh của Gen Z'],
-    tagline: 'Nền tảng game hóa giúp học sinh, sinh viên chăm sóc vườn hoa ảo, xây dựng thói quen tích cực và cùng cộng đồng tạo nên những mầm xanh ngoài đời thật.',
-    primaryCta: 'Trở thành nhà tài trợ',
-    secondaryCta: 'Xem quyền lợi đồng hành',
-    partnersPill: 'Hành trình phát triển thương hiệu CHẠM Flora',
-    partners: ['Panasonic Gen G', 'FIP Startup', 'Gen Z', 'CHẠM'],
+    headline: 'Gieo một khu vườn thật',
+    tagline: 'Trồng hoa trong game cùng Flora, hoa sẽ mọc ngoài đời.',
   },
   about: {
-    label: 'Về dự án',
     title: 'CHẠM Flora là gì?',
     intro:
       'Tiếp nối tinh thần CHẠM, CHẠM Flora là trò chơi chăm sóc vườn hoa ảo đồng hành cùng học sinh, sinh viên trên hành trình rèn luyện lối sống bền vững.',
     cards: [
       {
-        icon: 'gamepad',
         title: 'Nuôi dưỡng vườn ảo',
         description:
           'Chăm sóc và phát triển vườn hoa số của bạn thông qua các hoạt động trong game như tưới nước, chăm hoa, hoàn thành nhiệm vụ.',
       },
       {
-        icon: 'sparkles',
         title: 'Rèn thói quen xanh',
         description:
           'Biến việc học tập, sinh hoạt lành mạnh và hành động sinh thái nhỏ mỗi ngày thành một thói quen tự nhiên.',
       },
       {
-        icon: 'users',
         title: 'Gắn kết cộng đồng',
         description:
-          'Gặp gỡ và chia sẻ phong cách sống bền vững cùng hàng ngàn bạn trẻ Gen Z năng động có cùng tần số xanh.',
+          'Gặp gỡ và chia sẻ phong cách sống bền vững cùng những bạn trẻ Gen Z năng động có cùng tần số xanh.',
       },
       {
-        icon: 'sprout',
         title: 'Kiến tạo mầm thật',
         description:
           'Đồng hành cùng nhà tài trợ biến những điểm số tích lũy ảo thành những vườn hoa xanh rực rỡ ngoài đời thật.',
@@ -128,39 +82,15 @@ export const CHAM_BLOOM_CONTENT: ChamBloomContent = {
   vision: {
     title: 'Tầm nhìn',
     body: 'Hướng đến trở thành nền tảng game hóa hành động xanh cho Gen Z, kết nối những tương tác trong thế giới số với các giá trị tích cực ngoài đời thật thông qua mô hình “vườn hoa ảo – vườn hoa thật”.',
-    imageSrc: '/assets/landing/vision.jpg',
-    imageAlt: 'Vườn hoa phát sáng huyền ảo — tầm nhìn CHẠM Flora',
   },
   mission: {
     title: 'Sứ mệnh',
     body: 'Giúp Gen Z xây dựng lối sống bền vững và thói quen tích cực một cách nhẹ nhàng, gần gũi thông qua trải nghiệm game hóa, nơi mỗi hành động nhỏ đều góp phần kiến tạo giá trị thật cho cộng đồng.',
-    imageSrc: '/assets/landing/mission.jpg',
-    imageAlt: 'Mầm cây nhỏ lớn dần dưới nắng — sứ mệnh CHẠM Flora',
   },
-  coreIdea: {
-    headline: 'Vườn hoa ảo hôm nay,',
-    headlineGold: 'vườn hoa thật ngày mai',
-    steps: ['Chơi game ảo', 'Chạm kết nối', 'Gieo mầm thật'],
-  },
-  achievements: {
-    label: 'Thành tích nổi bật',
-    title: 'Nền tảng uy tín cho giai đoạn phát triển tiếp theo:',
-    items: [
-      {
-        title: 'Top 5 Đại sứ Gen G 2025',
-        subtitle: 'Được tài trợ và bảo trợ bởi Panasonic Việt Nam',
-        badge: 'Gen G 2025',
-      },
-      {
-        title: 'Á quân FIP – Youth Startup',
-        subtitle: 'Khẳng định tiềm năng của mô hình game hóa hành động xanh',
-        badge: 'FIP 2025',
-      },
-    ],
-  },
+  coreIdea: 'Vườn hoa ảo hôm nay, vườn hoa thật ngày mai',
+  partners: ['Panasonic Gen G', 'FIP Startup', 'Gen Z', 'CHẠM'],
   roadmap: {
-    label: 'Lộ trình phát triển',
-    title: 'Hành trình triển khai 2026',
+    title: 'Lộ trình 2026',
     items: [
       {
         month: 'Tháng 6',
@@ -185,10 +115,30 @@ export const CHAM_BLOOM_CONTENT: ChamBloomContent = {
     ],
   },
   tiers: [
-    { name: 'Đồng', slug: 'dong', teaser: '2.000.000 VNĐ', highlight: 'base' },
-    { name: 'Bạc', slug: 'bac', teaser: '5.000.000 VNĐ', highlight: 'base' },
-    { name: 'Vàng', slug: 'vang', teaser: '10.000.000 VNĐ', highlight: 'gold' },
-    { name: 'Kim Cương', slug: 'kim-cuong', teaser: '20.000.000 VNĐ', highlight: 'gold' },
+    {
+      name: 'Đồng',
+      slug: 'dong',
+      teaser: '2.000.000 VNĐ',
+      summary: 'Ghi nhận danh vị và logo trên landing page, proposal.',
+    },
+    {
+      name: 'Bạc',
+      slug: 'bac',
+      teaser: '5.000.000 VNĐ',
+      summary: 'Thêm bài đăng riêng và tên thương hiệu trong TVC, video launch.',
+    },
+    {
+      name: 'Vàng',
+      slug: 'vang',
+      teaser: '10.000.000 VNĐ',
+      summary: 'Thương hiệu bước vào game cùng vật phẩm mang dấu ấn riêng.',
+    },
+    {
+      name: 'Kim Cương',
+      slug: 'kim-cuong',
+      teaser: '20.000.000 VNĐ',
+      summary: 'Có khu vực hoặc nhiệm vụ riêng, voucher và mini challenge trong game.',
+    },
   ],
   fundUsage: {
     title: 'Phân bổ ngân sách',
@@ -245,36 +195,29 @@ export const CHAM_BLOOM_CONTENT: ChamBloomContent = {
     },
   ],
   valueProp: {
-    label: 'Giá trị đồng hành',
-    title: 'Vì sao nhà tài trợ nên quan tâm?',
+    title: 'Để thương hiệu lớn lên cùng Gen Z',
     intro:
-      'Đồng hành cùng CHẠM Flora không chỉ là câu chuyện hiển thị logo đơn điệu. Đây là giải pháp tối ưu giúp thương hiệu kết nối sâu sắc với thế hệ trẻ và kiến tạo các giá trị cộng đồng thực chất.',
+      'Thay vì chỉ đặt một logo, nhà tài trợ có chỗ trong khu vườn mà các bạn trẻ chăm mỗi ngày.',
     cards: [
       {
-        title: 'Tiếp cận trực tiếp thế hệ trẻ (Gen Z)',
-        description: 'Mở rộng mức độ nhận diện thương hiệu đối với tệp khán giả trẻ từ 16 - 24 tuổi.',
-        bullets: ['Học sinh - sinh viên năng động', 'Tập trung cao tại khu vực TP.HCM', 'Thích công nghệ và xu hướng mới'],
+        title: 'Gặp đúng người trẻ',
+        description: 'Học sinh, sinh viên 16 đến 24 tuổi, tập trung tại TP.HCM.',
       },
       {
-        title: 'Nâng tầm thương hiệu xanh',
-        description: 'Xây dựng hình ảnh thương hiệu tiên phong, thân thiện và trách nhiệm.',
-        bullets: ['Bảo vệ môi trường thực tế', 'Nâng cao sức khỏe tinh thần', 'Ứng dụng công nghệ giáo dục sáng tạo'],
+        title: 'Xanh bằng việc làm',
+        description: 'Gắn thương hiệu với môi trường, sức khỏe tinh thần và giáo dục.',
       },
       {
-        title: 'Độ phủ truyền thông đa kênh',
-        description: 'Xuất hiện xuyên suốt các kênh thông tin lớn trong chiến dịch ra mắt sản phẩm.',
-        bullets: ['Landing page dự án', 'Mạng xã hội & nội dung Viral', 'TVC quảng bá & Proposal đối ngoại'],
+        title: 'Có mặt trên nhiều kênh',
+        description: 'Landing page, mạng xã hội, TVC và proposal đối ngoại.',
       },
       {
-        title: 'Dấu ấn CSR xanh thực tế',
-        description: 'Tạo dựng giá trị đóng góp thực tế cho xã hội có thể đo lường và tham quan.',
-        bullets: ['Trực tiếp gieo trồng vườn hoa thật ngoài đời', 'Tạo tài nguyên sinh thái xanh cho thành phố', 'Có tư liệu truyền thông chân thực'],
+        title: 'Dấu ấn CSR ngoài đời',
+        description: 'Góp phần gieo vườn hoa thật và có tư liệu để kể lại.',
       },
     ],
   },
   benefits: {
-    label: 'Quyền lợi chi tiết',
-    title: 'Bảng so sánh quyền lợi các gói tài trợ',
     tierNames: [
       'Đồng',
       'Bạc',
@@ -316,7 +259,7 @@ export const CHAM_BLOOM_CONTENT: ChamBloomContent = {
   },
   benefitsNote: 'Các gói tài trợ bằng hiện vật hoặc bảo trợ truyền thông sẽ được thiết lập theo thỏa thuận hợp tác riêng giữa hai bên nhằm tối ưu hóa quyền lợi.',
   contact: {
-    title: 'Cùng gieo hạt mầm đầu tiên với CHẠM Flora',
+    title: 'Cùng gieo hạt mầm đầu tiên',
     body: 'Nếu doanh nghiệp của bạn đang tìm kiếm một dự án Gen Z, xanh, công nghệ và có câu chuyện cộng đồng rõ ràng, CHẠM Flora rất mong được đồng hành.',
     cta: 'Liên hệ ngay',
     email: 'treesforfuture.eco@gmail.com',

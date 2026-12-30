@@ -2,18 +2,15 @@
 
 import { useState } from 'react'
 import { Eye, EyeOff } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
+import { authFieldClass } from './auth-form-field'
 
 export type AuthCredentials = {
   account: string
   password: string
 }
-
-const fieldClass =
-  'h-11 rounded-2xl border-0 bg-bloom-green-light/50 font-sans shadow-none ring-1 ring-bloom-green-mid/15 placeholder:text-gray-400 focus-visible:ring-2 focus-visible:ring-bloom-green-mid/40'
 
 type AuthCredentialsFormProps = {
   mode: 'login' | 'register'
@@ -48,7 +45,7 @@ export function AuthCredentialsForm({
       <div className="space-y-1.5">
         <Label
           htmlFor={accountId}
-          className="font-sans text-xs font-medium text-bloom-green-deep/80"
+          className="text-[0.95rem] font-semibold text-ink"
         >
           {mode === 'login' ? 'Email hoặc tên đăng nhập' : 'Email'}
         </Label>
@@ -62,14 +59,14 @@ export function AuthCredentialsForm({
           onChange={(e) => setAccount(e.target.value)}
           required
           disabled={isLoading}
-          className={fieldClass}
+          className={authFieldClass}
         />
       </div>
 
       <div className="space-y-1.5">
         <Label
           htmlFor={passwordId}
-          className="font-sans text-xs font-medium text-bloom-green-deep/80"
+          className="text-[0.95rem] font-semibold text-ink"
         >
           Mật khẩu
         </Label>
@@ -85,11 +82,11 @@ export function AuthCredentialsForm({
             required
             minLength={6}
             disabled={isLoading}
-            className={cn(fieldClass, 'pr-11')}
+            className={cn(authFieldClass, 'pr-11')}
           />
           <button
             type="button"
-            className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-lg p-2 text-bloom-green-deep/45 transition-colors hover:bg-white/80 hover:text-bloom-green-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-bloom-green-mid"
+            className="absolute right-0.5 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-xl text-ink-soft hover:text-ink focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-ink"
             onClick={() => setShowPassword((value) => !value)}
             disabled={isLoading}
             aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
@@ -104,13 +101,13 @@ export function AuthCredentialsForm({
         </div>
       </div>
 
-      <Button
+      <button
         type="submit"
         disabled={isLoading}
-        className="mt-1 h-11 w-full rounded-2xl bg-bloom-green-mid font-display text-sm font-semibold text-white shadow-[0_4px_14px_rgba(27,138,66,0.35)] hover:bg-bloom-green-deep disabled:opacity-60"
+        className="btn-game mt-2 w-full"
       >
         {submitLabel}
-      </Button>
+      </button>
     </form>
   )
 }

@@ -1,17 +1,6 @@
 import { buildPageMetadata } from '@/lib/seo/metadata'
-import {
-  AboutSection,
-  AchievementsSection,
-  BenefitsSection,
-  ChamBloomMotionProvider,
-  ContactSection,
-  CoreIdeaSection,
-  HeroSection,
-  Navbar,
-  SponsorshipSection,
-  ValuePropSection,
-  RoadmapSection,
-} from '@/app/(landing)/_components/cham-bloom'
+import { GardenHero, PopupBook } from '@/app/(landing)/_components/cham-bloom'
+import { ChamBloomMotionProvider, Navbar, SiteFooter } from '@/app/(landing)/_components/layout'
 import { PageJsonLd } from '@/app/(landing)/_components/layout/page-json-ld'
 
 export const metadata = buildPageMetadata({
@@ -24,19 +13,15 @@ export const metadata = buildPageMetadata({
 export default function HomePage() {
   return (
     <ChamBloomMotionProvider>
-      <main className="cham-bloom-page overflow-x-hidden">
+      <div className="flora">
         <PageJsonLd />
         <Navbar />
-        <HeroSection />
-        <AboutSection />
-        <CoreIdeaSection />
-        <AchievementsSection />
-        <RoadmapSection />
-        <SponsorshipSection />
-        <ValuePropSection />
-        <BenefitsSection />
-        <ContactSection />
-      </main>
+        <main>
+          <GardenHero />
+          <PopupBook />
+        </main>
+        <SiteFooter />
+      </div>
     </ChamBloomMotionProvider>
   )
 }

@@ -18,7 +18,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
     <div className="space-y-3">
       {error ? (
         <p
-          className="rounded-2xl border border-red-200/80 bg-red-50 px-3 py-2.5 text-center text-xs text-red-700"
+          className="rounded-2xl bg-[#ffe1de] px-4 py-3 text-[0.95rem] text-[#8f1f1f]"
           role="alert"
         >
           {error}
@@ -26,7 +26,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
       ) : null}
       <AuthCredentialsForm
         mode="login"
-        submitLabel={isLoading ? 'Đang xử lý…' : 'Tiếp tục'}
+        submitLabel={isLoading ? 'Đang xử lý…' : 'Đăng nhập'}
         isLoading={isLoading}
         onSubmit={handleSubmit}
       />

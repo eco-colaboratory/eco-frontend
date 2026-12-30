@@ -2,7 +2,12 @@
 
 import { useState, useEffect } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
-import { motion, AnimatePresence } from 'framer-motion'
+import { Flower, Scene, StandingFlora } from '@/app/(landing)/_components/scene'
+
+const DOC_TABS = [
+  { id: 'terms', label: 'Điều khoản sử dụng' },
+  { id: 'privacy', label: 'Chính sách bảo mật' },
+] as const
 
 interface LegalSection {
   id: string
@@ -95,7 +100,7 @@ const termsOfService: LegalDoc = {
       title: '1. Tài khoản & trách nhiệm của người chơi',
       content: 'Bạn có trách nhiệm tuân thủ các quy định pháp luật hiện hành tại quốc gia hoặc khu vực nơi bạn sử dụng dịch vụ. Đồng thời đáp ứng các điều kiện sau:',
       items: [
-        'Độ tuổi: Bạn phải đủ 13 tuổi trở lên để sử dụng CHẠM Flora. Nếu bạn dưới độ tuổi quy định, vui lòng đảm bảo rằng cha mẹ hoặc người giám hộ hợp pháp của bạn đã đọc và đồng ý với các điều khoản này.',
+        'Độ tuổi: Bạn phải đủ 3 tuổi trở lên để sử dụng CHẠM Flora. Nếu bạn dưới độ tuổi quy định, vui lòng đảm bảo rằng cha mẹ hoặc người giám hộ hợp pháp của bạn đã đọc và đồng ý với các điều khoản này.',
         'Bảo mật: Bạn chịu trách nhiệm hoàn toàn về việc bảo vệ thông tin đăng nhập của mình. Không chia sẻ tài khoản cho bất kỳ ai khác. Mọi hoạt động diễn ra dưới tài khoản của bạn sẽ do bạn chịu trách nhiệm.',
         'Quyền chấm dứt: CHẠM Flora có quyền đình chỉ hoặc khóa tài khoản vĩnh viễn nếu phát hiện hành vi gian lận, sử dụng phần mềm thứ ba can thiệp vào trò chơi (hack/cheat), hoặc vi phạm nghiêm trọng các điều khoản này.'
       ]
@@ -167,23 +172,6 @@ const termsOfService: LegalDoc = {
   ]
 }
 
-function LeafIcon({ className = 'w-4 h-4' }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.5 1 9.8a7 7 0 0 1-13.4 3.2" />
-      <path d="M19 2c-2.26 4.33-5.27 7.14-8 10" />
-    </svg>
-  )
-}
-
 export default function LegalPageContent() {
   const searchParams = useSearchParams()
   const router = useRouter()
@@ -240,7 +228,7 @@ export default function LegalPageContent() {
     e.preventDefault()
     const el = document.getElementById(id)
     if (el) {
-      const offset = 110 // Khoảng cách chừa lại phía trên cho Header
+      const offset = 32
       const bodyRect = document.body.getBoundingClientRect().top
       const elementRect = el.getBoundingClientRect().top
       const elementPosition = elementRect - bodyRect
@@ -255,212 +243,113 @@ export default function LegalPageContent() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
-      {/* Hero Title */}
-      <div className="text-center mb-10 md:mb-14">
-        <span className="bloom-tag-chip mb-3">Tài nguyên dự án</span>
-        <h2 className="font-display font-black text-3xl sm:text-4xl md:text-5xl text-bloom-green-deep bloom-text-shadow leading-tight uppercase">
-          Điều khoản &amp; Chính sách
-        </h2>
-      </div>
-
-      {/* Tabs Switcher dạng 3D Button đặc trưng CHẠM Flora */}
-      <div className="flex justify-center gap-4 mb-10 md:mb-14">
-        <button
-          type="button"
-          onClick={() => handleTabChange('terms')}
-          className={`bloom-btn-3d px-6 py-3 text-xs sm:text-sm w-44 sm:w-52 ${
-            activeTab === 'terms'
-              ? 'bloom-btn-3d-primary'
-              : 'bloom-btn-3d-outline'
-          }`}
-        >
-          Điều khoản sử dụng
-        </button>
-        <button
-          type="button"
-          onClick={() => handleTabChange('privacy')}
-          className={`bloom-btn-3d px-6 py-3 text-xs sm:text-sm w-44 sm:w-52 ${
-            activeTab === 'privacy'
-              ? 'bloom-btn-3d-primary'
-              : 'bloom-btn-3d-outline'
-          }`}
-        >
-          Chính sách bảo mật
-        </button>
-      </div>
-
-      {/* Bố cục chính */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        
-        {/* CỘT 1: SIDEBAR MỤC LỤC (Table of Contents) - Chỉ hiện trên Desktop */}
-        <div className="hidden lg:block lg:col-span-4">
-          <aside className="sticky top-28 bg-[#fffdf8] border-[2.5px] border-bloom-green-deep rounded-3xl p-6 shadow-[4px_4px_0px_#4f3516]">
-            <h2 className="font-display font-black text-sm text-bloom-green-deep uppercase tracking-wider mb-4 border-b-[1.5px] border-bloom-green-deep/15 pb-2">
-              Mục lục tài liệu
-            </h2>
-            <nav className="space-y-1">
-              {activeContent.sections.map((sec) => {
-                const isActive = activeSection === sec.id
-                return (
-                  <a
-                    key={sec.id}
-                    href={`#${sec.id}`}
-                    onClick={(e) => scrollToSection(e, sec.id)}
-                    className={`block py-2 px-3 rounded-xl text-xs font-semibold tracking-wide transition-all border border-transparent ${
-                      isActive
-                        ? 'bg-bloom-green-mid/10 border-bloom-green-deep/15 text-bloom-green-deep pl-4'
-                        : 'text-bloom-green-deep/60 hover:bg-bloom-green-light/40 hover:text-bloom-green-deep hover:pl-4'
-                    }`}
-                  >
-                    <span className="flex items-center gap-2">
-                      {isActive && <LeafIcon className="w-3.5 h-3.5 text-bloom-accent-mint shrink-0" />}
-                      <span className="truncate">{sec.title}</span>
-                    </span>
-                  </a>
-                )
-              })}
-            </nav>
-            <div className="mt-6 pt-4 border-t-[1.5px] border-bloom-green-deep/15 text-[10px] text-bloom-green-deep/50 text-center font-light">
-              {activeContent.lastUpdated}
-            </div>
-          </aside>
+    <>
+      <Scene
+        plain
+        behind={<StandingFlora pose="hello" className="absolute! bottom-[calc(var(--lawn)-60px)] right-[27%] w-[200px] max-md:hidden" />}
+        planted={
+          <>
+            <Flower name="cuc" x={95} stem={190} head={100} delay={0.2} />
+            <Flower name="giay" x={80} stem={120} head={84} delay={0.3} className="max-md:hidden" />
+          </>
+        }
+      >
+        <div className="wrap pb-40 pt-28 sm:pb-52 sm:pt-32">
+          <h1>Điều khoản &amp; chính sách</h1>
+          <p className="mt-3 max-w-[36rem] text-lg">
+            Những điều bạn nên biết khi chơi CHẠM Flora và cách chúng tôi giữ dữ liệu của bạn.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3" role="group" aria-label="Chọn tài liệu">
+            {DOC_TABS.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                aria-pressed={activeTab === tab.id}
+                onClick={() => handleTabChange(tab.id)}
+                className={`btn-game btn-sm ${activeTab === tab.id ? '' : 'btn-paper'}`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
         </div>
+      </Scene>
 
-        {/* MỤC LỤC TRÊN DI ĐỘNG (Ngang, Cuộn ngang) */}
-        <div className="block lg:hidden w-full overflow-x-auto pb-4 mb-2 -mt-4 scrollbar-none">
-          <div className="flex gap-2.5 px-1 min-w-max">
+      <div className="wrap on-white grid py-12 sm:py-16 grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-12">
+        <nav aria-label="Mục lục" className="lg:sticky lg:top-8 lg:self-start">
+          <ul className="scrollbar-none -mx-5 flex gap-2 overflow-x-auto px-5 pb-2 lg:mx-0 lg:grid lg:gap-1 lg:overflow-visible lg:px-0">
             {activeContent.sections.map((sec) => {
               const isActive = activeSection === sec.id
               return (
-                <a
-                  key={sec.id}
-                  href={`#${sec.id}`}
-                  onClick={(e) => scrollToSection(e, sec.id)}
-                  className={`inline-flex items-center gap-1.5 py-2 px-4 rounded-full border text-[11px] font-bold tracking-wide whitespace-nowrap transition-all ${
-                    isActive
-                      ? 'bg-bloom-green-mid border-bloom-green-deep text-bloom-green-deep shadow-[2px_2px_0px_#4f3516]'
-                      : 'bg-white border-bloom-green-deep/20 text-bloom-green-deep/60'
-                  }`}
-                >
-                  {isActive && <LeafIcon className="w-3.5 h-3.5 text-bloom-green-deep" />}
-                  {sec.title.split('.')[1]?.trim() || sec.title}
-                </a>
+                <li key={sec.id} className="shrink-0">
+                  <a
+                    href={`#${sec.id}`}
+                    aria-current={isActive ? 'true' : undefined}
+                    onClick={(e) => scrollToSection(e, sec.id)}
+                    className={`block rounded-xl px-4 py-2.5 text-[0.95rem] leading-snug transition-colors ${
+                      isActive ? 'bg-seed font-bold' : 'hover:bg-seed/60'
+                    }`}
+                  >
+                    {sec.title}
+                  </a>
+                </li>
               )
             })}
-          </div>
-        </div>
+          </ul>
+        </nav>
 
-        {/* CỘT 2: NỘI DUNG CHÍNH (Bọc trong bloom-card-3d lớn) */}
-        <main className="lg:col-span-8">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeTab}
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.25 }}
-              className="bloom-card-3d bg-[#fffdf8] p-6 sm:p-8 md:p-10"
-            >
-              <div className="border-b-[2px] border-bloom-green-deep/15 pb-6 mb-6">
-                <span className="text-[10px] uppercase font-bold tracking-widest text-bloom-green-deep/50 block mb-1">
-                  Văn bản chính thức
-                </span>
-                <h2 className="font-display font-black text-xl sm:text-2xl md:text-3xl text-bloom-green-deep leading-tight">
-                  {activeContent.title}
-                </h2>
-                <div className="mt-2 text-[11px] text-bloom-green-deep/50 font-medium">
-                  {activeContent.lastUpdated}
-                </div>
-              </div>
+        <article key={activeTab} className="sheet animate-fade-up min-w-0 p-6 sm:p-10">
+          <h2 className="text-[clamp(1.6rem,3vw,2.3rem)]!">{activeContent.title}</h2>
+          <p className="mt-2 text-[0.95rem] text-ink-soft">{activeContent.lastUpdated}</p>
+          <p className="mt-5 max-w-[68ch]">{activeContent.introduction}</p>
 
-              {/* Phần giới thiệu */}
-              <p className="text-sm font-light text-bloom-green-deep/85 leading-relaxed mb-8 bg-bloom-green-light/45 border-l-[3.5px] border-bloom-green-mid pl-4 py-2.5 rounded-r-xl">
-                {activeContent.introduction}
-              </p>
+          <div className="mt-10 grid gap-10">
+            {activeContent.sections.map((sec) => (
+              <section key={sec.id} id={sec.id} className="max-w-[68ch]">
+                <h3>{sec.title}</h3>
+                <p className="mt-2">{sec.content}</p>
 
-              {/* Danh sách các phần chính */}
-              <div className="space-y-10 md:space-y-12">
-                {activeContent.sections.map((sec) => (
-                  <section
-                    key={sec.id}
-                    id={sec.id}
-                    className="scroll-mt-32 transition-colors duration-300 group"
-                  >
-                    <h3 className="font-display font-black text-base sm:text-lg text-bloom-green-deep mb-4 flex items-center gap-2 pb-1 border-b border-bloom-green-deep/10">
-                      <span className="size-2 rounded-full bg-bloom-accent-mint shrink-0 group-hover:scale-125 transition-transform" />
-                      {sec.title}
-                    </h3>
-                    
-                    <p className="text-sm text-bloom-green-deep/80 leading-relaxed mb-4 font-light">
-                      {sec.content}
-                    </p>
+                {sec.items?.length ? (
+                  <ul className="mt-4 grid list-disc gap-3 pl-5 marker:text-grass-deep">
+                    {sec.items.map((item) => {
+                      const [heading, ...rest] = item.split(': ')
+                      return (
+                        <li key={item}>
+                          {rest.length > 0 ? (
+                            <>
+                              <strong>{heading}:</strong> {rest.join(': ')}
+                            </>
+                          ) : (
+                            item
+                          )}
+                        </li>
+                      )
+                    })}
+                  </ul>
+                ) : null}
 
-                    {/* Render mảng items dạng bullet points nếu có */}
-                    {sec.items && sec.items.length > 0 && (
-                      <ul className="space-y-3.5 pl-1.5">
-                        {sec.items.map((item, idx) => {
-                          // Nếu có định dạng "Tiêu đề: Nội dung", làm nổi bật tiêu đề
-                          const parts = item.split(': ')
-                          const hasHeading = parts.length > 1
-                          return (
-                            <li key={idx} className="flex items-start gap-3 text-xs sm:text-sm text-bloom-green-deep/80 leading-relaxed">
-                              <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-bloom-green-mid/10 text-bloom-green-mid border border-bloom-green-deep/10">
-                                <LeafIcon className="w-2.5 h-2.5 text-bloom-accent-mint" />
-                              </span>
-                              <span className="font-light">
-                                {hasHeading ? (
-                                  <>
-                                    <strong className="font-bold text-bloom-green-deep">{parts[0]}:</strong>{' '}
-                                    {parts.slice(1).join(': ')}
-                                  </>
-                                ) : (
-                                  item
-                                )}
-                              </span>
-                            </li>
-                          )
-                        })}
-                      </ul>
-                    )}
-
-                    {/* Render subsections nếu có (như trong Chia sẻ thông tin) */}
-                    {sec.subsections && sec.subsections.length > 0 && (
-                      <div className="space-y-5 mt-4">
-                        {sec.subsections.map((sub, subIdx) => (
-                          <div
-                            key={subIdx}
-                            className="bg-[#fffdf8] border-[1.5px] border-bloom-green-deep/15 rounded-2xl p-4 shadow-sm"
-                          >
-                            <h4 className="font-display font-extrabold text-xs sm:text-sm text-bloom-green-deep mb-2 flex items-center gap-1.5">
-                              <span className="h-1.5 w-1.5 rounded-full bg-bloom-petal" />
-                              {sub.subtitle}
-                            </h4>
-                            <p className="text-xs sm:text-sm text-bloom-green-deep/75 leading-relaxed font-light">
-                              {sub.content}
-                            </p>
-                          </div>
-                        ))}
+                {sec.subsections?.length ? (
+                  <dl className="mt-4 grid gap-4">
+                    {sec.subsections.map((sub) => (
+                      <div key={sub.subtitle}>
+                        <dt className="font-bold">{sub.subtitle}</dt>
+                        <dd className="mt-1">{sub.content}</dd>
                       </div>
-                    )}
-                  </section>
-                ))}
-              </div>
+                    ))}
+                  </dl>
+                ) : null}
+              </section>
+            ))}
+          </div>
 
-              {/* Footer cam kết pháp lý cuối trang */}
-              <div className="mt-12 pt-8 border-t-[2px] border-bloom-green-deep/15 text-center text-xs text-bloom-green-deep/50 font-light">
-                Mọi thắc mắc liên quan đến chính sách và điều khoản, vui lòng gửi email về:{' '}
-                <a
-                  href="mailto:contact@chamflora.vn"
-                  className="font-bold text-bloom-green-deep hover:text-bloom-accent-mint underline transition-colors"
-                >
-                  contact@chamflora.vn
-                </a>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </main>
+          <p className="mt-12 border-t-[3px] border-line pt-6">
+            Có thắc mắc về chính sách và điều khoản? Gửi email về{' '}
+            <a href="mailto:contact@chamflora.vn" className="link">
+              contact@chamflora.vn
+            </a>
+          </p>
+        </article>
       </div>
-    </div>
+    </>
   )
 }

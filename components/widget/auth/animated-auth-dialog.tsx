@@ -26,7 +26,7 @@ export function AnimatedAuthDialog({
           <DialogPrimitive.Portal forceMount>
             <DialogPrimitive.Overlay asChild forceMount>
               <m.div
-                className="fixed inset-0 z-50 bg-bloom-green-deep/25 backdrop-blur-md"
+                className="fixed inset-0 z-50 bg-[#2a1160]/60"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -37,7 +37,7 @@ export function AnimatedAuthDialog({
             <DialogPrimitive.Content asChild forceMount>
               <m.div
                 className={cn(
-                  'fixed left-1/2 top-1/2 z-50 w-[calc(100%-1.5rem)] max-w-[440px] -translate-x-1/2 -translate-y-1/2 outline-none',
+                  'fixed left-1/2 top-1/2 z-50 w-[calc(100%-1.5rem)] max-h-[calc(100svh-1.5rem)] max-w-[460px] overflow-y-auto -translate-x-1/2 -translate-y-1/2 outline-none',
                   contentClassName,
                 )}
                 initial={{

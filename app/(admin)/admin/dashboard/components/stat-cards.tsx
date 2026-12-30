@@ -12,12 +12,12 @@ export function StatCards({ data }: { data: DailyMetric[] }) {
     revenue: sum.revenue + item.revenue,
   }), { newUsers: 0, dau: 0, payingUsers: 0, revenue: 0 });
   const stats = [
-    { label: 'Người dùng mới', value: String(totals.newUsers), change: '72.22%', positive: true, icon: UserRoundPlus, tone: 'bg-[#eef8df] text-[#5e8f2d]' },
-    { label: 'Tổng người dùng', value: String(data.at(-1)?.totalUsers ?? 0), change: '5.07%', positive: true, icon: Users, tone: 'bg-[#e8f1ff] text-[#447ac4]' },
-    { label: 'DAU', value: String(totals.dau), change: '18.61%', positive: true, icon: ChartNoAxesCombined, tone: 'bg-[#f0ebff] text-[#7a60c4]' },
-    { label: 'Người dùng trả phí', value: String(totals.payingUsers), change: '19.23%', positive: false, icon: WalletCards, tone: 'bg-[#fff0dc] text-[#c77918]' },
-    { label: 'Tỷ lệ chuyển đổi', value: `${totals.dau ? ((totals.payingUsers / totals.dau) * 100).toFixed(2) : '0.00'}%`, change: '31.64%', positive: false, icon: CircleDollarSign, tone: 'bg-[#fde8ef] text-[#cc6080]' },
-    { label: 'Doanh thu', value: `${formatCurrency(totals.revenue)} VND`, change: '40.20%', positive: true, icon: Banknote, tone: 'bg-[#fff7d8] text-[#b8890f]' },
+    { label: 'Người dùng mới', value: String(totals.newUsers), change: '72.22%', positive: true, icon: UserRoundPlus, tone: 'bg-[#eef8df] text-[#5e8f2d] dark:bg-white/10 dark:brightness-125' },
+    { label: 'Tổng người dùng', value: String(data.at(-1)?.totalUsers ?? 0), change: '5.07%', positive: true, icon: Users, tone: 'bg-[#e8f1ff] text-[#447ac4] dark:bg-white/10 dark:brightness-125' },
+    { label: 'DAU', value: String(totals.dau), change: '18.61%', positive: true, icon: ChartNoAxesCombined, tone: 'bg-[#f0ebff] text-[#7a60c4] dark:bg-white/10 dark:brightness-125' },
+    { label: 'Người dùng trả phí', value: String(totals.payingUsers), change: '19.23%', positive: false, icon: WalletCards, tone: 'bg-[#fff0dc] text-[#c77918] dark:bg-white/10 dark:brightness-125' },
+    { label: 'Tỷ lệ chuyển đổi', value: `${totals.dau ? ((totals.payingUsers / totals.dau) * 100).toFixed(2) : '0.00'}%`, change: '31.64%', positive: false, icon: CircleDollarSign, tone: 'bg-[#fde8ef] text-[#cc6080] dark:bg-white/10 dark:brightness-125' },
+    { label: 'Doanh thu', value: `${formatCurrency(totals.revenue)} VND`, change: '40.20%', positive: true, icon: Banknote, tone: 'bg-[#fff7d8] text-[#b8890f] dark:bg-white/10 dark:brightness-125' },
   ] as const;
   return (
     <section aria-label="Chỉ số chính" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-6">
