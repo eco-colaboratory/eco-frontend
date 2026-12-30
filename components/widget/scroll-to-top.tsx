@@ -13,7 +13,9 @@ export function ScrollToTop() {
   // Theo dõi vị trí cuộn để ẩn/hiện nút
   useEffect(() => {
     const toggleVisibility = () => {
-      if (window.scrollY > window.innerHeight * 1.5) {
+      // Chân trang đã có sẵn liên kết lên đầu, nút này sẽ che mất chữ
+      const footer = document.querySelector('footer')?.getBoundingClientRect().top ?? Infinity
+      if (window.scrollY > window.innerHeight * 1.5 && footer > window.innerHeight - 80) {
         setIsVisible(true)
       } else {
         setIsVisible(false)
