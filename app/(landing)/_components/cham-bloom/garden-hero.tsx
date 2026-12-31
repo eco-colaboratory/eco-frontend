@@ -47,6 +47,19 @@ const LAYERS = {
   leafRight: [24, 0.14, 0.76, 56],
 } as const
 
+/** Sau màn chào, từng lớp trồi lên từ dưới: [giây bắt đầu, quãng trồi (svh)] */
+const RISE: Partial<Record<keyof typeof LAYERS, readonly [number, number]>> = {
+  far: [0, 62],
+  near: [0.18, 52],
+  grass: [0.38, 36],
+  leafLeft: [0.55, 60],
+  leafRight: [0.55, 60],
+  bugs: [0.7, 70],
+}
+const RISE_S = 1.7
+/** Hoa chờ đồi lên gần xong mới mọc */
+const PLANT_AFTER_RISE_MS = 650
+
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v))
 const smooth = (v: number) => {
   const t = clamp(v)
@@ -76,6 +89,7 @@ function runGarden(root: HTMLElement) {
   const layers = Object.entries(LAYERS).map(([name, motion]) => ({
     name,
     motion,
+    rise: RISE[name as keyof typeof LAYERS],
     el: root.querySelector<HTMLElement>(`[data-layer="${name}"]`)!,
   }))
   const flora = root.querySelector<HTMLElement>('.garden-flora')!
@@ -95,6 +109,11 @@ function runGarden(root: HTMLElement) {
   }))
 
   let start = Infinity
+  const { splash } = document.documentElement.dataset
+  const greeted = Boolean(splash) && splash !== 'open'
+  /** Lúc màn chào mở ra. Không có màn chào thì cảnh đứng sẵn tại chỗ. */
+  let risen = greeted ? Infinity : -Infinity
+  const riseLeft = (now: number, delay: number) => Math.pow(1 - clamp((now - risen) / 1000 / RISE_S - delay / RISE_S), 3)
   let frame = 0
   let visible = true
   let width = 1
@@ -119,15 +138,17 @@ function runGarden(root: HTMLElement) {
     const progress = clamp((window.scrollY - root.offsetTop) / travel)
     drift += (aim - drift) * 0.06
 
-    for (const { name, motion, el } of layers) {
+    for (const { name, motion, rise, el } of layers) {
       const [parallax, from, to, fall] = motion
       const leave = still ? 0 : smooth((progress - from) / (to - from))
       const side = name === 'leafLeft' ? -34 : name === 'leafRight' ? 34 : 0
       const x = (side * leave * width) / 100 - (still ? 0 : drift * parallax)
-      el.style.transform = `translate(${x.toFixed(1)}px,${((fall * leave * height) / 100).toFixed(1)}px)`
+      const below = rise ? rise[1] * riseLeft(now, rise[0]) : 0
+      el.style.transform = `translate(${x.toFixed(1)}px,${(((fall * leave + below) * height) / 100).toFixed(1)}px)`
     }
-    copy.style.opacity = String(clamp(1 - progress * 4.5))
-    copy.style.transform = `translateY(${(-progress * height * 0.35).toFixed(1)}px)`
+    const copyLeft = riseLeft(now, 0.75)
+    copy.style.opacity = String(clamp(1 - progress * 4.5) * (1 - copyLeft))
+    copy.style.transform = `translateY(${((copyLeft * 0.22 - progress * 0.35) * height).toFixed(1)}px)`
     copy.style.visibility = progress > 0.23 ? 'hidden' : ''
     /* Trời mờ đi để lộ cuốn sách đang mọc lên ngay phía sau đồi */
     sky.style.opacity = String(1 - smooth((progress - 0.1) / 0.3))
@@ -225,7 +246,21 @@ function runGarden(root: HTMLElement) {
     [...root.querySelectorAll<HTMLImageElement>('.plant img')].map((img) => img.decode()),
   )
   const timeout = new Promise((resolve) => setTimeout(resolve, 2500))
-  void Promise.race([ready, timeout]).then(() => {
+  /* Nếu đang có màn chào thì đợi nó mở ra mới bắt đầu, để thấy trọn cảnh vườn mọc lên */
+  const revealed =
+    greeted
+      ? new Promise<void>((resolve) =>
+          window.addEventListener(
+            'splash:open',
+            () => {
+              risen = performance.now()
+              setTimeout(resolve, PLANT_AFTER_RISE_MS)
+            },
+            { once: true, signal },
+          ),
+        )
+      : Promise.resolve()
+  void Promise.all([Promise.race([ready, timeout]), revealed]).then(() => {
     if (!signal.aborted) start = performance.now()
   })
 

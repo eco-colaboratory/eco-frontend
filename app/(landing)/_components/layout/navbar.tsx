@@ -35,6 +35,7 @@ export function Navbar() {
           <Image
             src="/assets/logo/CHAM-Flora.png"
             alt="CHẠM Flora"
+            data-home-logo
             width={1920}
             height={1051}
             preload

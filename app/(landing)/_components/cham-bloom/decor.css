@@ -43,8 +43,8 @@
   bottom: -11svh;
   left: 50%;
   width: max(104%, 1300px);
-  translate: -50% 0;
-  transform: translateY(calc(var(--away) * 110%));
+  /* Không dùng `translate` riêng, xem .garden-flora */
+  transform: translate(-50%, calc(var(--away) * 110%));
 }
 .decor-plant {
   position: absolute;
