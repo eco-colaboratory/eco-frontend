@@ -1,0 +1,81 @@
+/* Màn chào. html[data-splash]: on = chờ ảnh, build = đang ráp logo, fly = logo bay về header,
+   open = khu vườn đang trồi lên, không có = đã xong. */
+.splash { display: none; }
+html[data-splash] .splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  /* Phòng khi JS hỏng: tự biến mất */
+  animation: splash-failsafe 0.3s 9s forwards;
+}
+html[data-splash='open'] .splash { pointer-events: none; }
+/* Logo thật chỉ hiện khi logo bay tới nơi */
+html[data-splash] [data-home-logo] { opacity: 0; }
+
+/* Cùng bầu trời với hero (.garden-sky) nên lúc tan đi không thấy vết nối */
+.splash-sky {
+  position: absolute;
+  inset: 0;
+  background-color: var(--sky);
+  background-image: radial-gradient(ellipse 78% 62% at 50% 100%, #c9f1ff 0 99%, transparent 100%),
+    radial-gradient(ellipse 112% 92% at 50% 100%, #9be3ff 0 99%, transparent 100%);
+}
+html[data-splash='open'] .splash-sky { opacity: 0; transition: opacity 0.35s; }
+
+.splash-fly,
+.splash-fly-y { will-change: transform; }
+.splash-logo {
+  position: relative;
+  width: min(86vw, 780px, 110svh);
+  aspect-ratio: 1920 / 1051;
+}
+.splash-logo > i {
+  position: absolute;
+  background-image: url('/assets/logo/logo-pieces.webp');
+  background-repeat: no-repeat;
+  opacity: 0;
+}
+/* Logo đã liền thì cất các mảnh, viền của chúng rộng hơn logo gốc một chút */
+html[data-splash='fly'] .splash-logo > .splash-whole,
+html[data-splash='open'] .splash-logo > .splash-whole { opacity: 1; }
+.splash-logo > .splash-whole {
+  inset: 0;
+  background: url('/assets/logo/logo-whole.webp') 0 0 / 100% 100%;
+}
+
+/* Ráp xong thì cả logo nhún một cái */
+html[data-splash='build'] .splash-logo { animation: splash-settle 0.5s 1.95s ease-out; }
+html[data-splash='build'] .splash-logo > i { animation: splash-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) var(--late) both; }
+html[data-splash='build'] .splash-logo > .splash-whole { animation: splash-whole 0.12s linear var(--late) both; }
+html[data-splash='build'] .splash-logo > .splash-letter { animation: splash-letter 0.7s var(--late) both; }
+html[data-splash='build'] .splash-logo > .splash-petal {
+  transform-origin: var(--flower);
+  animation: splash-petal 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) var(--late) both;
+}
+html[data-splash='build'] .splash-logo > .splash-dot { animation: splash-dot 0.55s var(--late) both; }
+html[data-splash='build'] .splash-logo > .splash-sprout { transform-origin: 45% 100%; }
+html[data-splash='build'] .splash-logo > .splash-leaves { transform-origin: 100% 55%; }
+
+/* Chữ bay vào, lún xuống khi chạm chỗ rồi nảy lại */
+@keyframes splash-letter {
+  from { opacity: 0; transform: var(--from) scale(0.4); animation-timing-function: cubic-bezier(0.3, 0, 0.35, 1); }
+  30% { opacity: 1; }
+  62% { opacity: 1; transform: scale(1.12, 0.86); animation-timing-function: ease-out; }
+  80% { transform: scale(0.95, 1.06); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes splash-pop { from { opacity: 0; transform: scale(0); } 30% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes splash-petal { from { opacity: 0; transform: rotate(-80deg) scale(0); } 25% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes splash-dot {
+  from { opacity: 0; transform: translateY(-420%); animation-timing-function: ease-in; }
+  15% { opacity: 1; }
+  50% { transform: scale(1.25, 0.7); animation-timing-function: ease-out; }
+  72% { transform: translateY(-35%); animation-timing-function: ease-in; }
+  to { opacity: 1; transform: none; }
+}
+@keyframes splash-whole { from { opacity: 0; } to { opacity: 1; } }
+@keyframes splash-settle { 35% { transform: scale(1.05, 0.95); } 70% { transform: scale(0.985, 1.02); } }
+@keyframes splash-failsafe { to { visibility: hidden; } }

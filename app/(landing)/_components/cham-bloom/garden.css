@@ -117,11 +117,11 @@
   bottom: -13svh;
   height: 62svh;
   aspect-ratio: 1000 / 1200;
-  translate: -50% 0;
-  transform: translateY(100%);
+  /* Canh giữa ngay trong transform: Turbopack xóa mất `translate` nếu đứng chung với transform */
+  transform: translate(-50%, 100%);
   transition: transform 1s cubic-bezier(0.3, 1.35, 0.5, 1);
 }
-.garden-flora.is-up { transform: none; }
+.garden-flora.is-up { transform: translate(-50%, 0); }
 .garden-flora img {
   position: absolute;
   inset: 0;

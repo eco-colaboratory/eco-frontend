@@ -6,6 +6,7 @@ import { NavigationProgress } from '@/components/navigation-progress'
 import { Toaster } from '@/components/ui/sonner'
 import { getSiteUrl, SITE } from '@/lib/seo/site'
 import { CursorGarden } from '@/components/widget/cursor-garden'
+import { Splash } from '@/components/widget/splash'
 import { ScrollToTop } from '@/components/widget/scroll-to-top'
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -64,6 +65,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="font-sans antialiased">
+        <Splash />
         <Providers>
           <NavigationProgress />
           {children}
